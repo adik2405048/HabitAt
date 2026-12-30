@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HabitAt: goals and habits</title>
+<meta name="claude:search" content="A Bangla and English goal and habit tracker. Track habits, to-dos, goals with steps, a focus timer, time blocks, a reflection journal and taka spending. A robot buddy with memory reacts to progress with eight moods, speaks aloud, counts down to your exams, coaches talking with people, and closes the app at night. Weekly recap card, Ramadan mode, salary guard, insights, focus oath, rest days and voice check-in. A pond of water lilies blooms as the day's habits are done.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat&family=Galada&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5f1;--card:#fff;--ink:#12302a;--mut:#587069;--line:#cfe0d8;--pri:#0f6650;--on:#fff;--pink:#c2316b;--gold:#e8a317;--pond:#0d4a47;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1b18;--card:#132824;--ink:#e6f2ed;--mut:#93b0a6;--line:#25423b;--pri:#4cc9a0;--on:#06231b;--pink:#f072a4;--pond:#0a3533;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b1b18;--card:#132824;--ink:#e6f2ed;--mut:#93b0a6;--line:#25423b;--pri:#4cc9a0;--on:#06231b;--pink:#f072a4;--pond:#0a3533;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hind Siliguri',system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:12px 14px 40px}
+h1{margin:0;font-size:1.7rem;color:var(--pri)}h2{font-size:1.15rem;margin:18px 0 8px}
+header{display:flex;justify-content:space-between;align-items:center}
+.pond{background:var(--pond);color:#fff;border-radius:50% / 14%;padding:22px 16px;text-align:center;margin:10px 0}
+.pond div{font-size:1.8rem;min-height:2.6rem;letter-spacing:4px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 0}nav button{font-size:.8rem;padding:6px 2px;white-space:normal}
+.bars{display:flex;align-items:flex-end;gap:2px;height:130px}.bars div{flex:1;min-width:0;text-align:center}.bars i{display:block;background:var(--pri);border-radius:4px 4px 0 0}.bars small{font-size:.6rem}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 11px;max-width:100%}
+button{cursor:pointer;white-space:nowrap}
+button.on,button.go{background:var(--pri);color:var(--on);border-color:var(--pri)}
+:focus-visible{outline:3px solid var(--gold)}
+textarea{width:100%;min-height:90px}
+.row{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.form input[type=text]{flex:1;min-width:150px}
+small{color:var(--mut)}.done{text-decoration:line-through;color:var(--mut)}
+progress{width:100%;accent-color:var(--pink)}
+.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:5px;background:var(--pri)}
+.big{font-size:3.5rem;text-align:center;font-variant-numeric:tabular-nums}
+body{background:linear-gradient(color-mix(in srgb,var(--pri) 16%,var(--bg)),var(--bg) 340px) no-repeat var(--bg);min-height:100vh}
+main{padding:14px 14px 110px}h2{margin:22px 0 8px}
+button,input,select{min-height:42px;border-radius:14px}input[type=checkbox]{min-height:0}
+nav{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:auto;background:var(--card);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:3}
+nav button{border:0;background:none;font-size:.75rem}nav button b{display:block;font-size:1.35rem}nav button.on{background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri)}
+.row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:8px 0}
+.quote{background:color-mix(in srgb,var(--pink) 12%,var(--card));border-radius:24px;padding:18px;text-align:center;margin:12px 0}
+.quote p{font:1.8rem/1.25 Caveat,Galada,cursive;margin:0 0 10px}
+.pond{border-radius:28px;background:radial-gradient(circle at 50% 0,#1c7a6c,var(--pond) 75%)}.pond progress{display:block;margin-top:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tiles button{padding:18px 8px;font-size:1rem;border-radius:22px;white-space:normal}
+p[role=status]{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:600px;margin:auto;background:var(--ink);color:var(--bg);padding:10px;border-radius:14px;text-align:center;z-index:4;animation:bye 0s 3s forwards}p[role=status]:empty{display:none}@keyframes bye{to{visibility:hidden}}button:active{transform:scale(.96)}
+.face{border:0;background:none;padding:0;width:54px;height:54px}.buddy{width:112px;height:112px;flex:none;border:0;background:none;padding:0}
+.bot{width:100%;height:100%;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-4px)}}.jump .bot{animation:hop .5s 2}@keyframes hop{50%{transform:translateY(-14px)}}@media(prefers-reduced-motion:reduce){.bot,.jump .bot{animation:none}}
+/* v2 polish & new surfaces */
+:root{--rad:20px;--sh:0 6px 18px rgba(13,74,71,.08)}
+.row,.pond{box-shadow:var(--sh)}
+button.go{background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 72%,var(--gold)));border:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:600;border:1px solid transparent}
+button.chip{background:color-mix(in srgb,var(--pri) 14%,var(--card));color:var(--pri)}
+.weekdots{display:flex;gap:9px;justify-content:center;margin:10px 0 2px}
+.wd{width:14px;height:14px;border-radius:50%;background:var(--line);position:relative;overflow:hidden}
+.wd i{position:absolute;left:0;right:0;bottom:0;background:var(--pri)}
+.night{min-height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px}
+.night .moon{font-size:4.6rem;animation:float 4s ease-in-out infinite}
+.bigbtn{width:100%;padding:16px;font-size:1.02rem}
+.insight{border:1px dashed var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;background:color-mix(in srgb,var(--gold) 8%,var(--card))}
+.oathbox{border-radius:18px;padding:14px;margin:10px 0;background:color-mix(in srgb,var(--pink) 9%,var(--card));border:1px solid var(--line)}
+audio{width:100%;margin:6px 0}
+.pond.full{box-shadow:0 0 0 4px var(--gold),var(--sh)}
+.pond{transition:box-shadow .4s}
+h2{scroll-margin-top:10px}
+@media(prefers-reduced-motion:reduce){.night .moon{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const KEY='shapla1',app=document.getElementById('app');
+const blank=()=>({habits:[],tasks:[],goals:[],blocks:[],notes:[],money:[],focus:{},lang:'en',theme:'',logs:{},trees:{},limit:180,rough:{},miss:{},me:{},memory:[],mercy:[],closed:{},oath:{},drill:{},ram:{on:0,start:'2027-02-07',end:'2027-03-08'},pay:1});
+let S=blank();try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+if(!S.v){S.v=2;S.lang='en'}
+const tidy=()=>{for(const k in S.rough)if(S.rough[k]==1||S.rough[k]==5)delete S.rough[k]};tidy();
+let per=7,wp=0,img='',pic=null;
+let tab='today',end=0,left=1500,mins=25,msg='',armed='';
+if(S.timer)({end,left,mins}=S.timer);
+const t=(e,b)=>S.lang=='bn'?b:e;
+const N=n=>Number(n).toLocaleString(S.lang=='bn'?'bn-BD':'en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=i=>{const d=new Date();d.setDate(d.getDate()-i);return d};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const save=()=>{S.timer={end,left,mins};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg=t('Could not save on this device.','এই ডিভাইসে সেভ করা যায়নি।')}};
+const due=(h,d)=>!h.paused&&h.days.includes(d.getDay())&&key(d)>=h.from;
+const hit=(h,d)=>(h.log[key(d)]||0)>=h.target;
+function streak(h){let n=0;for(let i=0;i<3650;i++){const d=ago(i);if(key(d)<h.from)break;if(!h.days.includes(d.getDay()))continue;if(hit(h,d))n++;else if(i&&!S.mercy.includes(key(d)))break}return n}
+function rate(d){const l=S.habits.filter(h=>due(h,d));return l.length?l.filter(h=>hit(h,d)).length/l.length:0}
+const btn=(a,label,id='',cls='')=>`<button class="${cls}" data-a="${a}" data-id="${esc(id)}">${label}</button>`;
+const del=(list,id)=>btn('del',armed==id?t('Tap to delete','মুছতে চাপুন'):'✕',list+':'+id);
+const inp=(id,ph,type='text')=>`<input id="${id}" type="${type}" placeholder="${ph}" aria-label="${ph}">`;
+const sel=(id,opts)=>`<select id="${id}" aria-label="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`;
+const empty=(x,m)=>x||`<p><small>${m}</small></p>`;
+const slots=()=>[['m',t('Morning','সকাল')],['d',t('Afternoon','দুপুর')],['e',t('Evening','সন্ধ্যা')],['n',t('Night','রাত')]];
+const TPL=[['Five daily prayers','পাঁচ ওয়াক্ত নামাজ',5],['Prayer or meditation','প্রার্থনা বা ধ্যান',1],['Study 2 hours','২ ঘণ্টা পড়াশোনা',1],['BCS or job prep','বিসিএস/চাকরির প্রস্তুতি',1],['IELTS practice','IELTS অনুশীলন',1],['Freelancing skill','ফ্রিল্যান্সিং স্কিল শেখা',1],['Drink water (glasses)','পানি পান (গ্লাস)',8],['Walk 30 minutes','৩০ মিনিট হাঁটা',1],['Read a book','বই পড়া',1],['Call family','পরিবারকে ফোন',1]];
+const Q=[['What went well today?','আজ কী ভালো হয়েছে?'],['What got in the way?','কী বাধা হয়েছিল?'],['Which goal still matters most to you?','কোন লক্ষ্যটি এখনো সবচেয়ে জরুরি?'],['What is one small step for tomorrow?','আগামীকালের একটি ছোট পদক্ষেপ কী?'],['What are you grateful for?','কিসের জন্য আপনি কৃতজ্ঞ?']];
+const habitRow=h=>{const c=h.log[key()]||0;return `<div class="row">${btn('hit',c>=h.target?'✓':h.target>1?N(c)+'/'+N(h.target):'○',h.id,c>=h.target?'on':'')}<span>${esc(h.n)}${S.rough[key()]?' <small>→ '+esc(h.tiny||t('2-minute version','২ মিনিটের সংস্করণ'))+'</small>':''}<br><small>${slots().find(s=>s[0]==h.slot)?.[1]||''}, 🔥 ${N(streak(h))}</small></span></div>`};
+const KINDS=[['exam','📚','Exam','পরীক্ষা'],['interview','💼','Interview','ইন্টারভিউ'],['trip','🚌','Trip','ভ্রমণ'],['family','👪','Family matter','পারিবারিক বিষয়'],['health','🏥','Health','স্বাস্থ্য'],['other','📌','Other','অন্য কিছু']];
+const CAUSES=[['mosque','🕌 Mosque fund','মসজিদ ফান্ড'],['orphan','🧒 Orphanage','এতিমখানা'],['books','📚 School books','স্কুলের বই']];
+const DRILLS=[['Introduce yourself for one minute.','নিজের এক মিনিটের পরিচয় দাও।'],['Describe your best friend and why you trust them.','তোমার প্রিয় বন্ধু আর ভরসার কারণ বলো।'],['Explain what you study and why.','কী পড়ছ আর কেন পড়ছ, বলো।'],['Tell today’s news in your own words.','আজকের খবর নিজের ভাষায় বলো।'],['Talk one minute about your favourite food.','প্রিয় খাবার নিয়ে এক মিনিট বলো।'],['Describe your hometown for a stranger.','নিজের শহর একজন অচেনা মানুষকে বর্ণনা করো।'],['Say your plan for next month.','আগামী মাসের পরিকল্পনা বলো।'],['Tell of a day you will never forget.','এমন একটি দিনের গল্প বলো যা ভোলা যাবে না।']];
+const days=(a,b)=>{const x=new Date(b+'T00:00')-new Date(a+'T00:00');return isFinite(x)?Math.round(x/864e5):0};
+const upcoming=()=>S.memory.filter(m=>m.when>=key()&&!m.done).sort((a,b)=>a.when.localeCompare(b.when));
+const mercyLeft=()=>2-S.mercy.filter(x=>x.slice(0,7)==key().slice(0,7)).length;
+const ramDay=()=>{if(!S.ram||!S.ram.on)return 0;const d=days(S.ram.start,key());return d>=0&&d<=days(S.ram.start,S.ram.end)?d+1:0};
+const V={
+today(){const l=S.habits.filter(h=>due(h,new Date())).sort((a,b)=>'mden'.indexOf(a.slot)-'mden'.indexOf(b.slot));const done=l.filter(h=>hit(h,new Date())).length;
+return `<div class="pond${l.length&&done==l.length?' full':''}"><div>${l.map(h=>hit(h,new Date())?'🪷':'🍃').join('')||'🍃'}</div>${l.length?t(`${N(done)} of ${N(l.length)} in bloom today`,`আজ ${N(l.length)}টির মধ্যে ${N(done)}টি ফুটেছে`):S.habits.length?t('Nothing due right now. Rest well.','এখন কোনো কাজ বাকি নেই। বিশ্রাম নিন।'):t('Add a habit to start your pond','পুকুর সাজাতে একটি অভ্যাস যোগ করুন')}${l.length?`<progress max="${l.length}" value="${done}"></progress>`:''}</div>
+${l.map(habitRow).join('')}
+<h2>${t('To-do','করণীয়')}</h2><div class="form">${inp('tn',t('New task','নতুন কাজ'))}${inp('td',t('Due date','শেষ তারিখ'),'date')}${sel('tp',[[2,t('Normal','সাধারণ')],[1,t('Important','জরুরি')]])}${btn('task',t('Add task','যোগ করুন'),'','go')}</div>
+${empty(S.tasks.slice().sort((a,b)=>a.done-b.done||a.p-b.p||(a.due||'9').localeCompare(b.due||'9')).map(x=>`<div class="row">${btn('tick',x.done?'✓':'○',x.id,x.done?'on':'')}<span class="${x.done?'done':''}">${x.p==1?'❗ ':''}${esc(x.n)} <small>${esc(x.due||'')}</small></span>${del('tasks',x.id)}</div>`).join(''),t('No tasks yet.','এখনো কোনো কাজ নেই।'))}`},
+habits(){return `<h2>${t('New habit','নতুন অভ্যাস')}</h2><div class="form">${inp('hn',t('Habit name','অভ্যাসের নাম'))}${inp('hc',t('Times a day','দিনে কতবার'),'number')}${sel('hs',slots())}</div>
+<div class="form">${[6,0,1,2,3,4,5].map(d=>`<label><input type="checkbox" class="dy" value="${d}" checked>${new Date(2026,0,4+d).toLocaleDateString(S.lang=='bn'?'bn-BD':'en',{weekday:'short'})}</label>`).join('')}${btn('habit',t('Add habit','যোগ করুন'),'','go')}</div>
+<h2>${t('Quick start','দ্রুত শুরু')}</h2><div class="form">${TPL.map((x,i)=>btn('tpl','+ '+t(x[0],x[1]),i)).join('')}</div>
+<h2>${t('Your habits','আপনার অভ্যাস')}</h2>${empty(S.habits.map(h=>`<div class="row"><span class="${h.paused?'done':''}">${esc(h.n)}</span>${btn('pause',h.paused?t('Resume','চালু'):t('Pause','বিরতি'),h.id)}${btn('cfg','⚙',h.id)}${del('habits',h.id)}</div>${opened==h.id?cfg(h):''}`).join(''),t('Nothing yet. Pick one above.','এখনো কিছু নেই। উপর থেকে একটি বেছে নিন।'))}`},
+goals(){return `<div class="form">${inp('gn',t('New goal','নতুন লক্ষ্য'))}${inp('gd',t('Deadline','সময়সীমা'),'date')}${btn('goal',t('Add goal','যোগ করুন'),'','go')}</div>
+${empty(S.goals.slice().sort((a,b)=>a.off-b.off).map(g=>{const d=g.steps.filter(s=>s.done).length;return `<h2 class="${g.off?'done':''}">${esc(g.n)}</h2><small>${g.due?t('By ','সময়সীমা ')+esc(g.due):''}</small><progress max="${g.steps.length||1}" value="${d}"></progress>
+${g.steps.map(s=>`<div class="row">${btn('step',s.done?'✓':'○',g.id+':'+s.id,s.done?'on':'')}<span>${esc(s.n)}</span></div>`).join('')}
+<div class="form">${inp('s'+g.id,t('Next small step','পরের ছোট ধাপ'))}${btn('addstep','+',g.id,'go')}${btn('off',g.off?t('Bring back','ফিরিয়ে আনুন'):t('Set aside','সরিয়ে রাখুন'),g.id)}${del('goals',g.id)}</div>`}).join(''),t('Write one goal, then break it into small steps.','একটি লক্ষ্য লিখুন, তারপর ছোট ছোট ধাপে ভাগ করুন।'))}`},
+focus(){return `<div class="big" id="clock">${clock()}</div><div class="form">${[15,25,50].map(m=>btn('mins',N(m)+t(' min',' মিনিট'),m,mins==m?'on':'')).join('')}${btn('run',end?t('Pause','থামুন'):t('Start','শুরু'),'','go')}${btn('reset',t('Reset','রিসেট'))}</div><p>${t('Focused today: ','আজ মনোযোগ: ')}${N(S.focus[key()]||0)}${t(' min',' মিনিট')}</p>
+<h2>${t('Day plan','দিনের রুটিন')}</h2><div class="form">${inp('bt',t('Time','সময়'),'time')}${inp('bn',t('What will you do?','কী করবেন?'))}${btn('block',t('Add to plan','যোগ করুন'),'','go')}</div>
+${S.blocks.slice().sort((a,b)=>a.at.localeCompare(b.at)).map(b=>`<div class="row"><b>${esc(b.at)}</b><span>${esc(b.n)}</span>${del('blocks',b.id)}</div>`).join('')}`},
+journal(){const q=Q[new Date().getDate()%Q.length];return `<h2>${t(q[0],q[1])}</h2><textarea id="jt" aria-label="journal"></textarea><div class="form">${sel('jm',[['🙂',t('🙂 Good','🙂 ভালো')],['😐',t('😐 Okay','😐 মোটামুটি')],['😔',t('😔 Hard','😔 কঠিন')]])}${btn('note',t('Save entry','সেভ করুন'),'','go')}</div>
+${S.notes.map(n=>`<div class="row"><span>${esc(n.m)} <small>${esc(n.at)}, ${esc(n.q)}</small><br>${esc(n.x)}</span>${del('notes',n.id)}</div>`).join('')}`},
+money(){const m=key().slice(0,7),cur=S.money.filter(x=>x.at.startsWith(m)),sum=k=>cur.filter(x=>x.k==k).reduce((a,x)=>a+x.v,0);
+const sp=new Date();let ps=new Date(sp.getFullYear(),sp.getMonth(),S.pay);if(key(ps)>key())ps=new Date(sp.getFullYear(),sp.getMonth()-1,S.pay);
+const dS=Math.max(1,days(key(ps),key())),spSince=S.money.filter(x=>x.k=='out'&&x.at>=key(ps)).reduce((a,x)=>a+x.v,0);
+const prev=S.money.filter(x=>x.k=='out'&&x.at<key(ps)&&x.at>=key(ago(31))).reduce((a,x)=>a+x.v,0),pace=prev/30*dS;
+const ratio=pace>0?spSince/pace:0,todayOut=S.money.filter(x=>x.k=='out'&&x.at==key()).reduce((a,x)=>a+x.v,0);
+const dm=new Date(sp.getFullYear(),sp.getMonth()+1,0).getDate(),proj=sum('out')/Math.max(1,sp.getDate())*dm;
+return `<h2>${t('This month','এই মাস')}</h2><p>${t('Income','আয়')} ৳${N(sum('in'))}, ${t('spent','ব্যয়')} ৳${N(sum('out'))}, <b>${t('left','বাকি')} ৳${N(sum('in')-sum('out'))}</b></p>
+${ratio>1.6&&dS>=3&&spSince>0?`<div class="insight">🚨 <b>${t('Fast pace','দ্রুত গতি')}</b> — ৳${N(spSince)} ${t('in','এ')} ${N(dS)} ${t('days since salary','দিনে বেতনের পর')} (${N(Math.round(ratio*10)/10)}× ${t('your usual pace','তোমার স্বাভাবিক গতি')}).</div>`:''}
+${S.rough[key()]!=null&&todayOut>=300?`<div class="insight">💙 ${t('Comfort spending on a hard day — be kind to future you.','কঠিন দিনে সান্ত্বনা-কেনাকাটা — ভবিষ্যতের তোমার প্রতি দয়া করো।')} (${t('today','আজ')}: ৳${N(todayOut)})</div>`:''}
+${sum('in')>0&&proj>sum('in')?`<div class="insight">📉 ${t('At this pace you will spend ৳','এই গতিতে খরচ হবে ৳')}${N(Math.round(proj))} ${t('by month end — more than you earn this month.','মাস শেষে — এই মাসের আয়ের চেয়ে বেশি।')}</div>`:''}
+${ramDay()>=25?`<div class="insight">🌸 ${t('Zakat reminder: before Eid, give 2.5% of your savings.','যাকাত মনে করাচ্ছি: ঈদের আগে সঞ্চয়ের ২.৫% দাও।')}</div>`:''}
+<div class="form">${inp('mn',t('What for?','কিসের জন্য?'))}${inp('mv',t('Amount (৳)','টাকা (৳)'),'number')}${sel('mk',[['out',t('Spent','ব্যয়')],['in',t('Income','আয়')]])}${btn('money',t('Add entry','যোগ করুন'),'','go')}</div>
+<h2>${t('Salary day','বেতনের দিন')}</h2><div class="form"><select id="psel" aria-label="payday">${[...Array(31)].map((_,i)=>`<option value="${i+1}"${S.pay==i+1?' selected':''}>${N(i+1)}</option>`).join('')}</select>${btn('payday',t('Save','সেভ'),'','go')}</div>
+${S.money.map(x=>`<div class="row"><span>${esc(x.n)} <small>${esc(x.at)}</small></span><b>${x.k=='in'?'+':'−'}৳${N(x.v)}</b>${del('money',x.id)}</div>`).join('')}`},
+stats(){const best=Math.max(0,...S.habits.map(streak)),total=S.habits.reduce((a,h)=>a+Object.keys(h.log).filter(k=>h.log[k]>=h.target).length,0);
+return `<h2>${t('Last 28 days','গত ২৮ দিন')}</h2><div class="heat">${[...Array(28)].map((_,i)=>{const d=ago(27-i),r=rate(d);return `<i style="opacity:${.12+r*.88}" title="${key(d)}: ${Math.round(r*100)}%"></i>`}).join('')}</div>
+<p>${t('Check-ins','মোট সম্পন্ন')}: ${N(total)}. ${t('Longest current streak','চলমান সেরা ধারা')}: ${N(best)}.</p><h2>${t('Badges','ব্যাজ')}</h2>
+${[[total>=1,'🌱',t('First check-in','প্রথম পদক্ষেপ')],[best>=7,'🪷',t('7-day streak','টানা ৭ দিন')],[best>=30,'🐅',t('30-day streak','টানা ৩০ দিন')],[total>=100,'🏆',t('100 check-ins','১০০ বার সম্পন্ন')]].map(b=>`<div class="row"><span>${b[0]?b[1]:'🔒'} ${b[2]}</span></div>`).join('')}`},
+more(){return `<h2>${t('Settings','সেটিংস')}</h2><div class="form">${btn('lang',S.lang=='bn'?'English':'বাংলা')}${btn('theme',t('Light / dark','লাইট / ডার্ক'))}</div>
+<h2>${t('Your name','তোমার নাম')}</h2><div class="form"><input id="nme" value="${esc(S.me.name||'')}" placeholder="${t('Eli will call you this','এলি এই নামে ডাকবে')}" aria-label="name">${btn('name',t('Save','সেভ'),'','go')}</div>
+<h2>${t('Life modes','জীবনের মোড')}</h2><div class="form">${btn('ram','🌙 '+t('Ramadan mode','রমজান মোড')+(S.ram.on?' ✓':''))}</div>
+${S.ram.on?`<div class="form">${inp('rstart',t('Start','শুরু'),'date')}${inp('rend',t('End','শেষ'),'date')}${btn('ramset',t('Save dates','সেভ'),'','go')}</div>`:''}
+<h2>${t('Backup','ব্যাকআপ')}</h2><p><small>${t('Data stays in this browser. To back up, show your data, copy it and keep it safe. To restore, paste it and tap Restore.','তথ্য এই ব্রাউজারেই থাকে। ব্যাকআপ নিতে তথ্য দেখান, কপি করে রাখুন। ফিরিয়ে আনতে পেস্ট করে রিস্টোর চাপুন।')}</small></p><textarea id="bk" aria-label="backup"></textarea><div class="form">${btn('export',t('Show my data','তথ্য দেখান'))}${btn('import',t('Restore','রিস্টোর'))}</div>`}
+};
+const bars=(vals,labs)=>{const m=Math.max(1,...vals);return `<div class="bars">${vals.map((v,i)=>`<div title="${N(v)}"><i style="height:${v/m*100}px"></i><small>${N(labs[i])}</small></div>`).join('')}</div>`};
+const span=n=>[...Array(n)].map((_,i)=>ago(n-1-i));
+const oldStats=V.stats,oldFocus=V.focus;
+V.stats=()=>{const D=span(per),K=D.map(key),add=o=>K.reduce((a,k)=>a+(+o[k]||0),0);
+const rows=S.habits.map(h=>{const d=D.filter(x=>due(h,x)),k=d.filter(x=>hit(h,x)).length;return `<tr><td>${esc(h.n)}</td><td>${N(k)}/${N(d.length)}</td><td>${d.length?N(Math.round(k/d.length*100))+'%':'—'}</td></tr>`}).join('');
+const spent=S.money.filter(x=>x.k=='out'&&K.includes(x.at)).reduce((a,x)=>a+x.v,0),mood=m=>S.notes.filter(x=>x.m==m&&K.includes(x.at)).length;
+const sum=[[t('Focus minutes','ফোকাস মিনিট'),N(add(S.focus))],[t('Trees grown','গাছ'),N(add(S.trees))],[t('Tasks done','সম্পন্ন কাজ'),N(S.tasks.filter(x=>x.done&&K.includes(x.at)).length)],[t('Spent','ব্যয়'),'৳'+N(spent)],[t('Moods','মনের অবস্থা'),['🙂','😐','😔'].map(m=>m+N(mood(m))).join(' ')]];
+return `<div class="form">${[[1,'Daily','দৈনিক'],[7,'Weekly','সাপ্তাহিক'],[30,'Monthly','মাসিক']].map(p=>btn('per',t(p[1],p[2]),p[0],per==p[0]?'on':'')).join('')}</div>
+${per>1?`<h2>${t('Habits completed (%)','অভ্যাস সম্পন্ন (%)')}</h2>`+bars(D.map(d=>Math.round(rate(d)*100)),D.map(d=>d.getDate())):''}
+<table>${sum.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>
+<h2>${t('By habit','অভ্যাস অনুযায়ী')}</h2>${empty(rows&&`<table>${rows}</table>`,t('No habits yet.','এখনো অভ্যাস নেই।'))}`+oldStats()};
+function tree(){const s=end?(end-Date.now())/1000:left,p=1-s/(mins*60);return p<.33?'🌱':p<.66?'🌿':'🌳'}
+V.focus=()=>`<div class="big" id="tree">${tree()}</div><p><small>${t('Finish a session to plant a tree. Reset starts it over.','গাছ লাগাতে সেশন শেষ করুন। রিসেট করলে নতুন করে শুরু হবে।')}</small></p><div>${'🌳'.repeat(Math.min(40,S.trees[key()]||0))}</div>`+oathUI()+oldFocus();
+V.phone=()=>{const D=span(7),get=k=>D.map(d=>+(S.logs[key(d)]||{})[k]||0),now=get('screen')[6];
+return [['screen',t('Screen time (minutes)','স্ক্রিন টাইম (মিনিট)')],['sleep',t('Sleep (hours)','ঘুম (ঘণ্টা)')],['study',t('Study (hours)','পড়াশোনা (ঘণ্টা)')]].map(([k,l])=>`<h2>${l}</h2>${k=='screen'?`<p>${t('Today','আজ')}: ${N(now)} / ${N(S.limit)}</p><progress max="${+S.limit}" value="${now}"></progress>${now>S.limit?`<p><b>${t('Over your limit. Put the phone down and grow a tree in Focus.','সীমা পেরিয়েছে। ফোন রেখে ফোকাসে একটি গাছ লাগান।')}</b></p>`:''}<div class="form">${inp('lim',t('Daily limit (minutes)','দৈনিক সীমা (মিনিট)'),'number')}${btn('limit',t('Set limit','সীমা দিন'),'','go')}</div>`:''}<div class="form">${inp('l_'+k,l,'number')}${btn('log',t("Save today's total",'আজকের মোট সেভ'),k,'go')}</div>${bars(get(k),D.map(d=>d.getDate()))}`).join('')+`<p><small>${t("Copy screen time from your phone's Digital Wellbeing settings. HabitAt cannot read or block other apps.",'ফোনের Digital Wellbeing থেকে স্ক্রিন টাইম দেখে লিখুন। HabitAt অন্য অ্যাপ দেখতে বা বন্ধ করতে পারে না।')}</small></p>`};
+const WP=[['Paper','কাগজ','#fbf7ea','#1d2b53','#c2316b'],['Chalkboard','ব্ল্যাকবোর্ড','#173b32','#f1f5ee','#ffd166'],['Blush','গোলাপি','#ffe4ec','#43213a','#0f6650']];
+async function wall(){const[,,bg,ink,acc]=WP[wp],f=S.lang=='bn'?'Galada':'Caveat';
+const goals=S.goals.filter(x=>!x.off).slice(0,5),habits=S.habits.filter(h=>!h.paused).slice(0,10);
+try{await document.fonts.load(`70px ${f}`,S.lang=='bn'?'আমার':'My')}catch(e){}
+const c=document.createElement('canvas');c.width=1080;c.height=2400;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,1080,2400);
+let y=620;const w=(s,size,col,x=90,max=900)=>{g.fillStyle=col;g.font=`${size}px ${f}, 'Hind Siliguri', cursive`;g.fillText(s,x,y,max)};
+if(goals.length){w(t('My goals','আমার লক্ষ্য'),100,acc);y+=100;goals.forEach(x=>{w('• '+x.n,70,ink);y+=95});y+=50}
+if(habits.length){w(t('This week','এই সপ্তাহ'),100,acc);y+=80;const first=(new Date().getDay()+1)%7,D=span(7).map((_,i)=>ago(first-i));
+D.forEach((d,i)=>w(d.toLocaleDateString(S.lang=='bn'?'bn-BD':'en',{weekday:'narrow'}),50,ink,568+i*62,48));y+=80;
+g.strokeStyle=ink;g.lineWidth=3;habits.forEach(h=>{w(h.n,60,ink,90,450);D.forEach((d,i)=>{g.strokeRect(560+i*62,y-44,48,48);if(hit(h,d))w('✓',60,acc,566+i*62,48)});y+=90})}
+y=2330;w(line(),48,acc);img=c.toDataURL('image/png');c.toBlob(b=>{pic=b;render()})}
+async function savewp(){try{const d=window.claude?.use?await window.claude.use('downloads'):null;if(d)await d.save({filename:'habitat-wallpaper.png',data:pic});else{const l=document.createElement('a');l.href=img;l.download='habitat-wallpaper.png';l.click()}}catch(e){}}
+V.wall=()=>`<p>${t('A handwritten phone wallpaper of your goals and this week of habits.','আপনার লক্ষ্য ও সপ্তাহের অভ্যাসের হাতে লেখা ওয়ালপেপার।')}</p><div class="form">${WP.map((x,i)=>btn('wpt',t(x[0],x[1]),i,wp==i?'on':'')).join('')}${btn('wall',t('Create wallpaper','ওয়ালপেপার বানান'),'','go')}</div>${S.goals.length||S.habits.length?'':`<p><small>${t('Add a goal or habit first.','আগে একটি লক্ষ্য বা অভ্যাস যোগ করুন।')}</small></p>`}${img?`<img src="${img}" alt="wallpaper" style="width:60%;display:block;margin:auto"><div class="form">${btn('savewp',t('Save PNG','PNG সেভ করুন'))}</div><p><small>${t('If saving does not start, press and hold the picture.','সেভ না হলে ছবিটি চেপে ধরে রাখুন।')}</small></p>`:''}`;
+const LINES=[['I only need to take the next small step.','আমাকে শুধু পরের ছোট পদক্ষেপটি নিতে হবে।'],['Little drops of water make the mighty ocean.','বিন্দু বিন্দু জলে গড়ে ওঠে সাগর।'],['I can begin again today.','আমি আজ আবার শুরু করতে পারি।'],['Showing up counts, even on slow days.','ধীর দিনেও চেষ্টা করাটাই বড়।'],['A journey of a thousand miles begins with a single step.','হাজার মাইলের যাত্রা শুরু হয় একটি পদক্ষেপে।'],['My pace is my own.','আমার গতি আমার নিজের।'],['Well begun is half done.','ভালো শুরু মানে অর্ধেক কাজ শেষ।'],['Rest is part of the work.','বিশ্রামও কাজের অংশ।'],['I am learning, and that is progress.','আমি শিখছি, এটাই অগ্রগতি।'],['Practice makes perfect.','অভ্যাসেই দক্ষতা আসে।'],['I choose what deserves my attention.','কোথায় মন দেব, তা আমি ঠিক করি।'],['One missed day does not erase my effort.','একদিন বাদ গেলে পরিশ্রম মুছে যায় না।'],['Where there is a will, there is a way.','ইচ্ছা থাকলে উপায় হয়।'],['I am grateful for what I can do today.','আজ যা করতে পারি, তার জন্য আমি কৃতজ্ঞ।'],['When something is important enough, you do it even if the odds are against you.','যখন কোনো কাজ যথেষ্ট জরুরি, সম্ভাবনা কম থাকলেও তা করো।'],['Persistence pays. Do not give up unless you truly must.','অধ্যবসায় ফল দেয়। সত্যিই বাধ্য না হলে হাল ছেড়ো না।']];
+let skip=0,tskip=0;const line=()=>{const x=LINES[(Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)+skip)%LINES.length];return t(x[0],x[1])};
+const oldToday=V.today,oldMore=V.more;
+V.today=()=>{const hr=new Date().getHours();return `<h2>${hr<12?t('Good morning ☀️','সুপ্রভাত ☀️'):hr<17?t('Good afternoon 🌤️','শুভ অপরাহ্ন 🌤️'):t('Good evening 🌙','শুভ সন্ধ্যা 🌙')}${S.me.name?' · '+esc(S.me.name):''}</h2><div class="quote"><p>${line()}</p>${btn('quote',t('Another one','আরেকটি'))}</div>`+oldToday()+(S.habits.length?'':btn('tab',t('Add your first habit','প্রথম অভ্যাস যোগ করুন'),'habits','go'))};
+V.more=()=>`<div class="tiles">${[['journal','📔','Journal','ডায়েরি'],['coach','🗣️','Talk coach','কথার কোচ'],['memory','🧠','Memory','স্মৃতি'],['recap','📈','Weekly recap','রিক্যাপ'],['money','💰','Money','হিসাব'],['stats','📊','Reports','রিপোর্ট'],['phone','📱','Screen time','স্ক্রিন টাইম'],['wall','🖼️','Wallpaper','ওয়ালপেপার'],['promise','🤝','Promise card','প্রতিশ্রুতি কার্ড'],['study','📚','Study break','পড়ার বিরতি'],['finish','🌙','Finish the day','দিন শেষ']].map(x=>btn('tab',`${x[1]}<br>${t(x[2],x[3])}`,x[0])).join('')}</div>`+oldMore();
+let opened='',am=20,pl=0,nx=0,out=null;
+const PL=[['Anywhere','যেকোনো জায়গা'],['Home','বাসা'],['Bus or jam','বাস/জ্যাম'],['Library','লাইব্রেরি']],WHY=[['Flood or rain','বন্যা/বৃষ্টি'],null,['Traffic jam','যানজট'],['Exam week','পরীক্ষা'],['Illness','অসুস্থতা']];
+const nm=a=>t(a[0],a[1]);
+const cfg=x=>`<div class="form">${btn('dur','⏱ '+N(x.min||15)+t(' min',' মিনিট'),x.id)}${btn('loc','📍 '+nm(PL[x.place||0]),x.id)}${inp('y'+x.id,x.tiny?esc(x.tiny):t('Tiny version for rough days','কঠিন দিনের ছোট সংস্করণ'))}${btn('tiny',t('Save','সেভ'),x.id,'go')}</div>`;
+function pick(){const l=S.habits.filter(x=>due(x,new Date())&&!hit(x,new Date())&&(x.min||15)<=am&&(!x.place||x.place==pl)).map(x=>x.n);l.push(...S.tasks.filter(x=>!x.done).sort((a,b)=>a.p-b.p).map(x=>x.n));return l.length?l[nx%l.length]:''}
+const day0=V.today;
+V.today=()=>{const k=key(),p=pick();
+const modes=`<div class="form"><small>${t('Rough day?','কঠিন দিন?')}</small>${WHY.map((w,i)=>w&&btn('rough',nm(w),i,S.rough[k]===i?'on':'')).join('')}</div>
+<div class="quote"><b>${t('I have','আমার হাতে আছে')}</b><div class="form">${[10,20,45].map(m=>btn('am',N(m)+t(' min',' মিনিট'),m,am==m?'on':'')).join('')}${PL.map((x,i)=>btn('pl',nm(x),i,pl==i?'on':'')).join('')}</div><p>${p?esc(p):t('Nothing fits right now. Enjoy the break.','এখন কিছু মানানসই নেই। বিশ্রাম নিন।')}</p>${p?btn('next',t('Another','আরেকটি')):''}</div>`;return day0().replace(`<h2>${t('To-do','করণীয়')}</h2>`,m=>modes+m)};
+const rep0=V.stats;
+V.stats=()=>{const K=span(per).map(key);return rep0()+`<h2>${t('What disrupted you','কী বাধা দিয়েছে')}</h2><table>${WHY.map((w,i)=>w&&`<tr><th>${nm(w)}</th><td>${N(K.filter(k=>S.rough[k]===i).length)}</td></tr>`).join('')}</table>`+insights()};
+const shown=()=>out&&out.tab==tab?`<img src="${out.u}" alt="" style="width:70%;display:block;margin:auto"><div class="form">${btn('saveimg',t('Save PNG','PNG সেভ'),'','go')}${navigator.canShare?.({files:[new File([out.b],out.name,{type:'image/png'})]})?btn('share',t('Share','শেয়ার')):''}</div>`:'';
+function emit(c,name){const at=tab;c.toBlob(b=>{out={u:c.toDataURL('image/png'),b,name,tab:at};render()})}
+function paper(w,H){const c=document.createElement('canvas');c.width=w;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,H);const txt=(s,x,y,z,m)=>{g.fillStyle='#14213d';g.font=`${z}px Caveat, Galada, 'Hind Siliguri', cursive`;g.fillText(s,x,y,m)};return[c,g,txt]}
+async function fonts(){try{await document.fonts.load('60px Caveat');await document.fonts.load('60px Galada','আমি')}catch(e){}}
+async function promise(a,f){await fonts();const[c,g,txt]=paper(1080,1350);g.strokeStyle='#c2316b';g.lineWidth=14;g.strokeRect(40,40,1000,1270);txt(t('My promise this week','এই সপ্তাহে আমার প্রতিশ্রুতি'),90,200,90,900);let line='',y=380;for(const w of a.split(/\s+/)){if(line&&g.measureText(line+w).width>880){txt(line,90,y,70,900);y+=90;line=''}line+=w+' '}txt(line,90,y,70,900);txt((f?f+', ':'')+t('will you check on me?','খোঁজ নেবে তো?'),90,1140,60,900);txt('HabitAt • '+key(),90,1240,45);emit(c,'habitat-promise.png')}
+V.promise=()=>`<div class="form">${inp('pr',t('This week I promise to…','এই সপ্তাহে আমি কথা দিচ্ছি…'))}${inp('fr',t('Friend’s name','বন্ধুর নাম'))}${btn('card',t('Make card','কার্ড বানান'),'','go')}</div>${shown()}`;
+let last='';const render0=render;
+render=function(){const same=last==tab,keep=same?[...app.querySelectorAll('input[id],textarea,select')].map(e=>[e.id,e.value]):[],off=same?[...app.querySelectorAll('.dy:not(:checked)')].map(e=>e.value):[];
+render0();last=tab;keep.forEach(([i,x])=>{const e=document.getElementById(i);if(e&&x)e.value=x});off.forEach(n=>{const e=app.querySelector('.dy[value="'+n+'"]');if(e)e.checked=false})};
+const clr=(...a)=>a.forEach(i=>{const e=document.getElementById(i);if(e)e.value=''});
+const size=()=>[S.habits,S.tasks,S.goals,S.blocks,S.notes,S.money,...S.goals.map(g=>g.steps)].reduce((n,l)=>n+l.length,0);
+const FIELDS={habit:['hn','hc'],task:['tn','td'],goal:['gn','gd'],addstep:[],block:['bt','bn'],note:['jt'],money:['mn','mv']};
+app.addEventListener('keydown',e=>{if(e.key!='Enter'||e.target.tagName!='INPUT')return;const b=[...app.querySelectorAll('.go')].find(b=>e.target.compareDocumentPosition(b)&4);if(b){e.preventDefault();b.click()}});
+function more(a,id,v){const k=key(),x=S.habits.find(y=>y.id==id);
+if(a=='rough')S.rough[k]=S.rough[k]===+id?null:+id;
+if(a=='am'){am=+id;nx=0}if(a=='pl'){pl=+id;nx=0}if(a=='next')nx++;
+if(a=='cfg')opened=opened==id?'':id;if(a=='dur')x.min={5:15,15:30,30:45,45:5}[x.min||15];if(a=='loc')x.place=((x.place||0)+1)%4;if(a=='tiny'&&v('y'+id)){x.tiny=v('y'+id);clr('y'+id);msg=t('Saved.','সেভ হয়েছে।')}
+if(a=='card'&&v('pr'))promise(v('pr'),v('fr'));
+if(a=='saveimg')savefile(out.u,out.b,out.name);if(a=='share')navigator.share({files:[new File([out.b],out.name,{type:'image/png'})]}).catch(()=>{});}
+async function savefile(u,b,name){try{const d=window.claude?.use?await window.claude.use('downloads'):null;if(d)await d.save({filename:name,data:b});else{const l=document.createElement('a');l.href=u;l.download=name;l.click()}}catch(e){}}
+const W=`abundant|plentiful|প্রচুর|Fish were abundant in the river.
+scarce|limited|দুষ্প্রাপ্য|Clean water is scarce in the area.
+mitigate|lessen|প্রশমিত করা|Trees help mitigate the heat.
+resilient|tough|ঘাতসহ|This resilient crop survived the flood.
+diminish|shrink|হ্রাস পাওয়া|Savings diminish when prices rise.
+enhance|improve|উন্নত করা|Reading can enhance your vocabulary.
+crucial|vital|অত্যন্ত গুরুত্বপূর্ণ|Sleep is crucial before an exam.
+obsolete|outdated|অপ্রচলিত|The old machine is now obsolete.
+feasible|achievable|সম্ভবপর|The plan is feasible with our budget.
+ambiguous|unclear|দ্ব্যর্থক|His reply was ambiguous.
+coherent|logical|সুসংগত|Write a coherent paragraph.
+prevalent|common|প্রচলিত|Colds are prevalent in winter.
+sustain|maintain|বজায় রাখা|It is hard to sustain that speed.
+deteriorate|worsen|অবনতি হওয়া|Roads deteriorate without repair.
+allocate|distribute|বরাদ্দ করা|We allocate two hours to study.
+inevitable|unavoidable|অনিবার্য|Some mistakes are inevitable.
+meticulous|very careful|খুঁটিনাটি সচেতন|She keeps meticulous notes.
+reluctant|unwilling|অনিচ্ছুক|He was reluctant to speak.
+candid|frank|অকপট|Please give me a candid opinion.
+frugal|thrifty|মিতব্যয়ী|A frugal student saves money.
+lucid|easy to understand|সহজবোধ্য|The teacher gave a lucid explanation.
+benevolent|kind|দয়ালু|A benevolent donor paid the fees.
+tedious|boring|একঘেয়ে|Copying the data was tedious.
+novel|original|অভিনব|They tried a novel method.
+adverse|harmful|প্রতিকূল|Drought has adverse effects.
+advocate|support|সমর্থন করা|Many experts advocate daily exercise.
+anticipate|expect|প্রত্যাশা করা|We anticipate heavy rain.
+comprehensive|complete|বিস্তৃত|This is a comprehensive guide.
+concise|brief|সংক্ষিপ্ত|Keep your answer concise.
+consecutive|successive|পরপর|It rained for three consecutive days.
+contradict|conflict with|বিরোধিতা করা|The results contradict the theory.
+deplete|use up|নিঃশেষ করা|Overfishing can deplete stocks.
+elicit|draw out|বের করে আনা|Good questions elicit good answers.
+fluctuate|vary|ওঠানামা করা|Onion prices fluctuate often.
+hinder|obstruct|বাধা দেওয়া|Noise can hinder concentration.
+impartial|unbiased|নিরপেক্ষ|A judge must be impartial.
+imply|suggest|ইঙ্গিত করা|Dark clouds imply a storm.
+innate|inborn|সহজাত|Curiosity is innate in children.
+lucrative|profitable|লাভজনক|Fish farming can be lucrative.
+notorious|infamous|কুখ্যাত|That road is notorious for jams.
+persevere|persist|অধ্যবসায় করা|You must persevere to succeed.
+plausible|believable|বিশ্বাসযোগ্য|Her excuse sounds plausible.
+profound|deep|গভীর|The book had a profound effect.
+rigorous|strict|কঠোর|The seeds pass rigorous testing.
+superficial|shallow|ভাসাভাসা|He has a superficial knowledge of it.
+tentative|provisional|অস্থায়ী|This is a tentative schedule.
+verify|confirm|যাচাই করা|Always verify your sources.
+vulnerable|exposed|ঝুঁকিপূর্ণ|Coastal homes are vulnerable.
+yield|produce|ফলন দেওয়া|These plants yield more grain.
+pragmatic|practical|বাস্তববাদী|We need a pragmatic solution.`.split('\n').map(x=>x.split('|'));
+const TF=[['Mina cycles to campus every day except Friday.','Mina cycles to campus on Fridays.',1],['The new rice variety needs less water than the old one.','The new variety tastes better.',2],['All participants got a certificate, and the top three also won books.','Everyone who took part got a certificate.',0],['Only members may borrow books, but anyone may read inside the library.','Non-members can read in the library.',0],['Bus fares rose in March, yet passenger numbers stayed the same.','Fewer people used the bus after fares rose.',1],['Some students study at night because their homes are quieter then.','Night study leads to higher marks.',2],['The museum, built in 1965, was repaired last year.','The repairs were expensive.',2],['The workshop moved from Sunday to Monday because the speaker was delayed.','The workshop was rescheduled to a later day.',0]];
+let G=null;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),rnd=n=>Math.floor(Math.random()*n);
+const GM=[['syn','🔁','Synonym sprint','প্রতিশব্দ'],['gap','✏️','Fill the gap','শূন্যস্থান'],['mix','🔤','Unscramble','অক্ষর সাজান'],['tf','🔎','True, False, Not Given','সত্য, মিথ্যা, বলা নেই'],['num','🧮','Quick maths','দ্রুত অঙ্ক']];
+function ask(){const q={};G.n++;G.fb='';
+if(G.m=='tf'){const x=G.deck[G.n-1];q.text=`<p>${x[0]}</p><b>${x[1]}</b>`;q.o=['True','False','Not Given'];q.a=q.o[x[2]]}
+else if(G.m=='num'){const k=rnd(3),a=rnd(8)+2,b=rnd(8)+2;let s,r;if(k==0){const pc=[10,20,25,50,75][rnd(5)];r=pc*a*20/100;s=`${pc}% of ${a*20} = ?`}else if(k==1){r=a*5;s=`Average of ${r-b}, ${r+1} and ${r+b-1}?`}else{r=a;s=`If ${b}x + 7 = ${a*b+7}, x = ?`}q.text=`<b>${s}</b>`;q.a=String(r);q.o=mix([r,r+1,r+2,r>2?r-2:r+4].map(String))}
+else{const due=W.filter(w=>S.miss[w[0]]<=key()&&!G.used.includes(w[0])),pool=due.length?due:W.filter(w=>!G.used.includes(w[0])),w=pool[rnd(pool.length)],others=mix(W.filter(x=>x!=w)).slice(0,3);G.used.push(w[0]);q.w=w;
+if(G.m=='syn'){q.text=`${t('Closest meaning to','সবচেয়ে কাছের অর্থ')} <b>${w[0]}</b>`;q.a=w[1];q.o=mix([w,...others].map(x=>x[1]))}
+if(G.m=='gap'){q.text=`<p>${w[3].replace(new RegExp(w[0],'i'),'_____')}</p><small>${t('Meaning','অর্থ')}: ${w[1]}</small>`;q.a=w[0];q.o=mix([w,...others].map(x=>x[0]))}
+if(G.m=='mix'){let s=w[0];while(s==w[0])s=mix([...w[0]]).join('');q.text=`<p class="big" style="font-size:2rem">${s}</p><small>${w[1]} (${w[2]})</small>`;q.a=w[0]}}
+G.q=q}
+function reply(x){const q=G.q,ok=x.trim().toLowerCase()==q.a.toLowerCase();if(ok)G.score++;if(q.w){if(ok)delete S.miss[q.w[0]];else{const d=new Date();d.setDate(d.getDate()+2);S.miss[q.w[0]]=key(d)}}
+G.fb=(ok?'✅ '+t('Correct!','সঠিক!'):'❌ '+t('Answer: ','উত্তর: ')+q.a)+(q.w?`<br><small>${q.w[0]} = ${q.w[1]} (${q.w[2]})</small>`:'')}
+function study(a,id,v){if(a=='game'){G={m:id,n:0,score:0,used:[],deck:mix(TF)};ask()}if(!G)return;if(a=='opt'&&!G.fb)reply(G.q.o[id]);if(a=='give'&&!G.fb)reply('');if(a=='check'&&!G.fb&&v('ug'))reply(v('ug'));if(a=='nextq'&&G.fb){if(G.n<5)ask();else G.end=true}if(a=='quit')G=null}
+V.study=()=>{if(G){if(G.end)return `<div class="quote"><p>${N(G.score)} / ${N(5)}</p>${t('Nice break. Missed words come back in two days.','ভালো বিরতি। ভুল শব্দগুলো দুই দিন পরে ফিরবে।')}</div>${btn('game',t('Play again','আবার খেলুন'),G.m,'go')} ${btn('quit',t('All games','সব খেলা'))}`;
+const q=G.q;return `${btn('quit',t('All games','সব খেলা'))}<h2>${N(G.n)} / ${N(5)}</h2><div class="row"><span>${q.text}</span></div>${G.fb?`<p aria-live="polite">${G.fb}</p>${btn('nextq',t('Next','পরেরটি'),'','go')}`:q.o?`<div class="tiles">${q.o.map((o,i)=>btn('opt',o,i)).join('')}</div>`:`<div class="form">${inp('ug',t('Type the word','শব্দটি লিখুন'))}${btn('check',t('Check','মিলিয়ে দেখুন'),'','go')}${btn('give',t('Show answer','উত্তর দেখুন'))}</div>`}`}
+const w=W[Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%W.length],n=Object.values(S.miss).filter(d=>d<=key()).length;
+return `<div class="quote"><small>${t('Word of the day','আজকের শব্দ')}</small><p>${w[0]}</p><b>${w[1]}</b> (${w[2]})<br><small>${w[3]}</small></div>${n?`<p>🔔 ${N(n)} ${t('words to review','টি শব্দ ঝালাই বাকি')}</p>`:''}<div class="tiles">${GM.map(g=>btn('game',`${g[1]}<br>${t(g[2],g[3])}`,g[0])).join('')}</div><p><small>${t('Words suit IELTS, TOEFL and GRE; maths suits GRE and GMAT. Questions were written for HabitAt, which is not affiliated with or endorsed by the test owners.','শব্দ IELTS, TOEFL ও GRE-এর জন্য; অঙ্ক GRE ও GMAT-এর জন্য। প্রশ্নগুলো HabitAt-এর নিজস্ব; পরীক্ষা কর্তৃপক্ষের সাথে কোনো সম্পর্ক বা অনুমোদন নেই।')}</small></p>`};
+const TIP=[['Listen fully before you answer. Great talkers are great listeners.','পুরো শোনা হোক, তারপর বলো। ভালো বক্তা আগে ভালো শ্রোতা।'],['Use the person’s name once. It builds a bridge.','একবার নাম ধরে ডাকো। এতে দূরত্ব কমে।'],['Ask “what” before “why”. “Why” can sound like blame.','“কেন”-এর আগে “কী” জিজ্ঞেস করো। “কেন” শুনতে অভিযোগের মতো লাগে।'],['Replace “but” with “and”. “But” deletes the praise.','“কিন্তু”-র বদলে “এবং” বলো। “কিন্তু” প্রশংসা মুছে দেয়।'],['Praise in public, correct in private.','সবার সামনে প্রশংসা, একা থাকলে সংশোধন।'],['Pause two seconds before replying. It reads as wisdom.','উত্তরের আগে দুই সেকেন্ড থামো। এটা বিচক্ষণতার ছাপ দেয়।'],['End with a question to keep the talk alive.','শেষে একটা প্রশ্ন রাখো, কথা বয়ে যাবে।'],['Summarize what you heard before you reply.','উত্তরের আগে শোনা কথাটা এক লাইনে বলো।'],['Be specific about the act, kind about the person.','কাজ নিয়ে নির্দিষ্ট বলো, মানুষের প্রতি সদয় থাকো।'],['Short sentences. Simple words. Big clarity.','ছোট বাক্য। সহজ শব্দ। বড় স্পষ্টতা।'],['A smile is audible even on the phone.','ফোনেও হাসি শোনা যায়। হেসে কথা বলো।'],['Agree with part of it before you disagree with the rest.','ভিন্নমতের আগে যেটা মেনেছ, সেটা বলো।']];
+const COACH=[['Greet anyone','কারও সাথে শুরু','1. Look up, smile, put the phone away. 2. Say their name. 3. Ask one open question.','১. চোখ তুলে হাসো, ফোন নামাও। ২. নাম ধরে ডাকো। ৩. একটা খোলা প্রশ্ন করো।','“Assalamu alaikum, Rafi! How is the new class going?”','“আসসালামু আলাইকুম রাফি! নতুন ক্লাস কেমন চলছে?”'],['Small talk','ছোট কথা','1. Comment on the shared moment: rain, jam, food. 2. Ask one small question. 3. Pick up a detail and follow it.','১. সাধারণ বিষয়ে কথা শুরু করো: বৃষ্টি, জ্যাম, খাবার। ২. ছোট একটা প্রশ্ন করো। ৩. একটা খুঁটিনাটি ধরে কথা এগিয়ে যাও।','“This jam is wild. How long is your ride?”','“আজকের জ্যাম একটা পাগলামি। তোমার যাত্রায় কত সময় লাগে?”'],['Disagree politely','ভদ্রভাবে ভিন্নমত','1. Say what you agree with first. 2. Say “I see it differently”. 3. Give your reason, not your verdict.','১. আগে যেটা মেনেছ, সেটা বলো। ২. বলো “আমি অন্যরকম দেখি”। ৩. রায় নয়, কারণ বলো।','“You may be right. I see it differently because the cost is higher.”','“তুমি ঠিকও হতে পারো। আমি অন্যরকম দেখি, কারণ খরচ বেশি।”'],['Say no','না বলা','1. Thank them for asking. 2. Say no clearly and briefly. 3. Offer what you can do.','১. জিজ্ঞাসার জন্য ধন্যবাদ দাও। ২. স্পষ্ট, ছোট করে না বলো। ৩. যা পারো তা অফার করো।','“Thanks for asking. I cannot tonight. I could help on Saturday.”','“জিজ্ঞেস করায় ধন্যবাদ। আজ রাতে পারব না। শনিবার সাহায্য করতে পারি।”'],['Ask for help','সাহায্য চাওয়া','1. Name the exact thing. 2. Say why in one line. 3. Make it easy to answer.','১. ঠিক কী চাইছ, তা বলো। ২. কেন, এক লাইনে বলো। ৩. উত্তর দেওয়া সহজ করো।','“Could you check my IELTS letter tonight? It is one page.”','“আমার IELTS চিঠিটা কি রাতে একবার দেখবে? এক পাতার জিনিস।”'],['Say sorry','ক্ষমা চাওয়া','1. Name what you did. 2. No “but”. 3. Say the fix.','১. কী করেছ, তা বলো। ২. “কিন্তু” নয়। ৩. সমাধান বলো।','“I am sorry I was late. From now I will tell you earlier.”','“দেরি করার জন্য দুঃখিত। এখন থেকে আগেই জানাব।”'],['Interview or viva','ইন্টারভিউ বা ভাইভা','1. Pause one second, then answer in points. 2. Give one example per point. 3. Close in one line.','১. এক সেকেন্ড থামো, তারপর পয়েন্টে পয়েন্টে বলো। ২. প্রতি পয়েন্টে একটা উদাহরণ দাও। ৩. এক লাইনে শেষ করো।','“Two reasons: my training, and my project. In short, I am ready.”','“দুটো কারণ: আমার প্রশিক্ষণ আর আমার প্রজেক্ট। সংক্ষেপে, আমি প্রস্তুত।”'],['Phone calls','ফোনে কথা','1. Greet and give your name. 2. State the purpose in one line. 3. Confirm the next step.','১. শুভেচ্ছা দিয়ে নিজের নাম বলো। ২. এক লাইনে কারণ বলো। ৩. পরের ধাপ নিশ্চিত করো।','“Good evening, this is Mina. I am calling about the form. Is now a good time?”','“শুভ সন্ধ্যা, আমি মিনা বলছি। ফর্মের বিষয়ে ফোন করেছি। এখন সুবিধা হবে?”']];
+V.coach=()=>{const tip=TIP[(Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)+tskip)%TIP.length];
+return `<h2>${t('Talk tip of the day','আজকের কথার টিপ')}</h2><div class="quote"><p>${t(tip[0],tip[1])}</p>${btn('tip',t('Another tip','আরেকটি'))}</div>
+<h2>${t('How to talk properly','কীভাবে ভালোভাবে কথা বলা যায়')}</h2>${COACH.map((c,i)=>`<div class="row">${btn('how',opened=='c'+i?'−':'+','c'+i)}<span><b>${t(c[0],c[1])}</b>${opened=='c'+i?`<br><small>${t(c[2],c[3])}</small><br><i>${t(c[4],c[5])}</i>`:''}</span></div>`).join('')}
+<h2>${t('Eli’s rules for speaking','এলির বলার নিয়ম')}</h2><div class="row"><span>1️⃣ ${t('Simple words. If a sentence needs decoding, delete words.','সহজ শব্দ। বাক্য ডিকোড করতে হলে শব্দ কমাও।')}<br>2️⃣ ${t('Use analogies. A comparison teaches faster than an explanation.','উপমা দাও। তুলনা ব্যাখ্যার চেয়ে দ্রুত বোঝায়।')}<br>3️⃣ ${t('Pause before answering. Silence is engine cooling, not weakness.','উত্তরের আগে থামো। নীরবতা দুর্বলতা নয়, ইঞ্জিন ঠান্ডা হওয়া।')}</span></div>`+drillUI()};
+/* v2: memory, recap, finish the day, insights, oath, drills, voice */
+let recOn=false,mr=null,recu='';
+/* human voice engine: best voice, sentence pacing, gentle drift */
+let talking=false,talkId=0;
+function pickVoice(){try{
+const vs=speechSynthesis.getVoices();if(!vs.length)return null;
+const bn=S.lang=='bn';let pool=vs.filter(v=>new RegExp('^'+(bn?'bn':'en'),'i').test(v.lang||''));
+if(!pool.length)pool=vs.filter(v=>/^en/i.test(v.lang||''));if(!pool.length)return null;
+const score=v=>(/(natural|neural|premium|enhanced|siri|eloquence|dialog)/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);
+return pool.slice().sort((a,b)=>score(b)-score(a))[0]||null;
+}catch(e){return null}}
+function stopSpeak(){talkId++;talking=false;try{speechSynthesis.cancel()}catch(e){}}
+function speak(txt){try{
+if(!window.speechSynthesis)return;
+const clean=String(txt).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').replace(/\s+/g,' ').trim();
+if(!clean)return;
+speechSynthesis.cancel();
+const parts=clean.match(/[^.!?।]+[.!?।]*/g).map(s=>s.trim()).filter(Boolean);
+const voice=pickVoice(),my=++talkId;talking=true;
+const next=i=>{if(my!=talkId)return;
+if(i>=parts.length){talking=false;return}
+const p=parts[i],u=new SpeechSynthesisUtterance(p);
+u.lang=S.lang=='bn'?'bn-BD':'en-US';if(voice)u.voice=voice;
+u.rate=.92+Math.random()*.14;u.pitch=.97+Math.random()*.1;
+const go=()=>{if(my==talkId)setTimeout(()=>next(i+1),/[!?]$/.test(p)?420:240)};
+u.onend=go;u.onerror=go;speechSynthesis.speak(u)};
+next(0);
+}catch(e){talking=false}}
+function chipsRow(){const c=[];
+if(S.ram.on){const d0=days(key(),S.ram.start),rd=ramDay(),e=days(S.ram.end,key());
+if(rd>0)c.push([`🌙 ${t('Ramadan day','রমজান দিন')} ${N(rd)}`,'more']);
+else if(d0>0&&d0<=45)c.push([`🌙 ${t('Ramadan in','রমজান আর')} ${N(d0)} ${t('days','দিন')}`,'more']);
+else if(e>=0&&e<=3)c.push(['🌙 '+t('Eid Mubarak!','ঈদ মুবারক!'),'more'])}
+for(const m of upcoming().slice(0,2)){const d=days(key(),m.when);if(d>=0&&d<=90)c.push([`${KINDS.find(k2=>k2[0]==m.kind)?.[1]||'📌'} ${esc(m.what)} · ${N(d)}${t('d','দি')}`,'memory'])}
+if(S.mercy.includes(key()))c.push(['🌙 '+t('Rest day — streaks protected','বিশ্রাম দিন — ধারা সুরক্ষিত')],'');
+return c.length?`<div class="chips">${c.map(x=>x[1]?btn('tab',x[0],x[1],'chip'):`<span class="chip">${x[0]}</span>`).join('')}</div>`:''}
+V.finish=()=>{const d=today(),fq=S.focus[key()]||0;
+return `<h2>${t('Close the day','দিন শেষ করো')}</h2>
+<div class="pond"><div>${'🪷'.repeat(Math.min(12,d.done))||'🍃'}</div><p>${t('Today:','আজ:')} ${N(d.done)}/${N(d.l.length)} ${t('habits','অভ্যাস')} · ${N(fq)} ${t('focus minutes','ফোকাস মিনিট')} · ${N(S.tasks.filter(x=>x.done&&x.at==key()).length)} ${t('tasks','কাজ')}</p></div>
+<label><small>${t('One line about today (optional)','আজকের এক লাইন (ঐচ্ছিক)')}</small></label><textarea id="fj" aria-label="journal"></textarea>
+<label><small>${t("Tomorrow's first task (optional)",'কালের প্রথম কাজ (ঐচ্ছিক)')}</small></label>
+<div class="form">${inp('ft',t('e.g. Revise 10 pages','যেমন: ১০ পাতা রিভিশন'))}</div>
+${btn('goodnight',t('Sleep well — close HabitAt for one hour','ঘুমো — HabitAt এক ঘণ্টা বন্ধ থাকবে'),'','go bigbtn')}
+<p><small>${t('The pond sleeps too. Rest is part of the work.','পুকুরও ঘুমায়। বিশ্রামও কাজের অংশ।')}</small></p>`};
+V.memory=()=>{const up=upcoming(),past=S.memory.filter(m=>m.when<key());
+return `<h2>${t('What Eli remembers','এলি যা মনে রাখে')}</h2>
+<p><small>${t('Tell me once — I count the days with you, then ask how it went.','একবার বলো — আমি দিন গুনি, পরে খোঁজ নিই।')}</small></p>
+<div class="form">${inp('mw',t('What is coming up?','কী আসছে?'))}${inp('md',t('Date','তারিখ'),'date')}${sel('mk2',KINDS.map(k=>[k[0],t(k[2],k[3])]))}${btn('memadd',t('Remember it','মনে রাখো'),'','go')}</div>
+${empty(up.map(m=>`<div class="row"><b>${KINDS.find(k=>k[0]==m.kind)?.[1]||'📌'}</b><span>${esc(m.what)} <small>${esc(m.when)} · ${N(Math.max(0,days(key(),m.when)))} ${t('days to go','দিন বাকি')}</small></span>${btn('memdel','✕',m.id)}</div>`).join(''),t('Nothing coming up yet.','এখনো কিছু আসছে না।'))}
+${past.filter(m=>!m.done).length?`<h2>${t('How did it go?','কেমন গেল?')}</h2>${past.filter(m=>!m.done).slice(0,3).map(m=>`<div class="row"><span>${esc(m.what)} <small>${esc(m.when)}</small></span>${btn('memdone','😄',m.id+':g')}${btn('memdone','😐',m.id+':m')}${btn('memdone','😔',m.id+':t')}</div>`).join('')}`:''}
+${past.filter(m=>m.done).length?`<h2>${t('Moments Eli keeps','এলির রাখা মুহূর্ত')}</h2>${past.filter(m=>m.done).map(m=>`<div class="row"><span>${esc(m.what)} <small>${['😄','😐','😔'][m.out=='g'?0:m.out=='m'?1:2]||''} ${esc(m.when)}</small></span>${btn('memdel','✕',m.id)}</div>`).join('')}`:''}
+<p><small>${t('I remember what you tell me, on this device only.','যা বলবে শুধু এই ডিভাইসেই মনে রাখি।')}</small></p>`};
+V.recap=()=>`<h2>${t('Weekly recap card','সাপ্তাহিক রিক্যাপ কার্ড')}</h2>
+<p>${t('A picture of your week — the pond, the numbers, the streak. One tap to share it on WhatsApp or Facebook.','তোমার সপ্তাহের ছবি — পুকুর, সংখ্যা, ধারা। এক ট্যাপে WhatsApp বা ফেসবুকে শেয়ার।')}</p>
+<div class="form">${btn('recap',t('Create my recap','রিক্যাপ বানাও'),'','go')}</div>${shown()}
+<p><small>${t('Every share is how a small app grows. Thank you.','প্রতিটি শেয়ারেই ছোট অ্যাপ বাড়ে। ধন্যবাদ।')}</small></p>`;
+function oathUI(){const o=S.oath;
+return `<h2>${t('Focus oath','ফোকাস শপথ')}</h2><div class="oathbox">${o.armed?`<b>🤲 ${t('Oath armed:','শপথ চালু:')} ৳${N(o.amt)} → ${esc(o.cause)}</b><p><small>${t('Finish this session, or the pledge stands.','সেশন শেষ করো — নাহলে প্রতিশ্রুতি থেকে যাবে।')}</small></p>`:`<div class="form">${sel('oc',CAUSES.map(c=>[c[0],t(c[1],c[2])]))}${inp('oa',t('Amount (৳)','টাকা (৳)'),'number')}${inp('ocn',t('Or your own cause','বা নিজের কারণ'))}${btn('oath',t('Take the oath','শপথ নাও'),'','go')}</div><p><small>${t('Pledge a small amount to a good cause. Quit the session early and you owe it. Loss aversion is the strongest commitment trick known to science.','একটা মঙ্গল কাজে অল্প টাকা প্রতিশ্রুতি দাও। সেশন ফেলে চলে গেলে দেনা হয়। ক্ষতির ভয় — বিজ্ঞানের জানা সবচেয়ে শক্তিশালী প্রতিশ্রুতি-কৌশল।')}</small></p>`}
+${o.owed&&o.owed.length?`<h2>${t('Owed','বাকি')}</h2>${o.owed.map((w,i)=>`<div class="row"><span>${t('Left unfinished','ফেলে দেওয়া')} ${esc(w.d)} → ${esc(w.cause)}</span><b>৳${N(w.amt)}</b>${btn('paid',t('Paid','পরিশোধ'),''+i)}</div>`).join('')}`:''}
+${o.kept?`<p><small>✅ ${t('Oaths kept:','রাখা শপথ:')} ${N(o.kept)} · ৳${N(o.give||0)} ${t('given.','দান হয়েছে।')}</small></p>`:''}</div>`}
+function oweOath(){const o=S.oath;if(!o.armed)return;o.owed=o.owed||[];o.owed.push({d:key(),amt:o.amt,cause:o.cause});o.armed=0;msg='🤲 '+t('Oath broken. The pledge stands — pay it and feel the power of kept words.','শপথ ভাঙল। প্রতিশ্রুতি থেকে গেছে — দিয়ে দাও, রাখা কথার শক্তি টের পাবে।')}
+function insights(){const D=span(60),rows=[];
+for(const h of S.habits){const dd=D.filter(d=>due(h,d)&&key(d)>=h.from),a=dd.filter(d=>hit(h,d)),b=dd.filter(d=>!hit(h,d));
+if(a.length<5||b.length<5)continue;
+for(const mk of['sleep','study','screen','focus']){const g=mk=='focus'?d=>+(S.focus[key(d)]||0):d=>+((S.logs[key(d)]||{})[mk]||0);
+const on=d=>mk=='focus'?S.focus[key(d)]!=null:Object.prototype.hasOwnProperty.call(S.logs[key(d)]||{},mk);
+const aa=a.filter(on),bb=b.filter(on);if(aa.length<5||bb.length<5)continue;
+const va=aa.map(g),vb=bb.map(g);if(!va.concat(vb).some(x=>x>0))continue;
+const A=va.reduce((s,x)=>s+x,0)/aa.length,B=vb.reduce((s,x)=>s+x,0)/bb.length,df=A-B,th=(mk=='sleep'||mk=='study')?.5:20;
+if(Math.abs(df)>=th&&aa.length+bb.length>=12)rows.push({h,mk,df,A,B})}}
+rows.sort((x,y)=>Math.abs(y.df)-Math.abs(x.df));
+if(!rows.length)return S.habits.length?`<h2>${t('Insights','অন্তর্দৃষ্টি')}</h2><p><small>${t('Track habits plus sleep, study or screen time for a few more days — patterns will bloom here.','কয়েকদিন অভ্যাস আর ঘুম/পড়া/স্ক্রিন ট্র্যাক করো — এখানে প্যাটার্ন ফুটবে।')}</small></p>`:'';
+const U={sleep:['h','ঘ'],study:['h','ঘ'],screen:['m','মি'],focus:['m','মি']},EM={sleep:'🌙',study:'📚',screen:'📱',focus:'🌳'},LB={sleep:t('sleep','ঘুম'),study:t('study','পড়া'),screen:t('screen time','স্ক্রিন টাইম'),focus:t('focus','ফোকাস')};
+return `<h2>${t('Insights from your own data','নিজের ডেটার অন্তর্দৃষ্টি')}</h2>${rows.slice(0,4).map(o=>{const u=t(U[o.mk][0],U[o.mk][1]),mag=N(Math.abs(Math.round(o.df*10)/10)),A=N(Math.round(o.A*10)/10),B=N(Math.round(o.B*10)/10);
+const s=o.mk=='screen'?t(`On days you <b>${esc(o.h.n)}</b>, screen time is ${mag}${u} ${o.df<0?'lower':'higher'} (avg ${A}${u} vs ${B}${u}).`,`যেদিন তুমি <b>${esc(o.h.n)}</b>, সেদিন স্ক্রিন টাইম ${mag}${u} ${o.df<0?'কম':'বেশি'} (গড় ${A}${u} বনাম ${B}${u})।`):t(`On days you <b>${esc(o.h.n)}</b>, you ${LB[o.mk]} ${mag}${u} ${o.df>0?'more':'less'} (avg ${A}${u} vs ${B}${u}).`,`যেদিন তুমি <b>${esc(o.h.n)}</b>, সেদিন ${mag}${u} ${o.df>0?'বেশি':'কম'} ${LB[o.mk]} (গড় ${A}${u} বনাম ${B}${u})।`);
+return `<div class="insight">${EM[o.mk]} ${s}</div>`}).join('')}<p><small>${t('Patterns found in your own logs — hints, not proof.','নিজের লগে পাওয়া প্যাটার্ন — ইঙ্গিত, প্রমাণ নয়।')}</small></p>`}
+function drillUI(){const dI=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%DRILLS.length,dr=DRILLS[dI];
+return `<h2>${t('Speaking drill — 60 seconds','বলার অনুশীলন — ৬০ সেকেন্ড')}</h2>
+<div class="quote"><p>${t(dr[0],dr[1])}</p></div>
+<p><small>${t('Speak out loud for one minute — alone, on the bus, anywhere. Then rate yourself honestly. Voice recording works when the app is opened from a secure (https) page.','জোরে এক মিনিট বলো — একা, বাসে, যেখানেই। তারপর সৎভাবে নিজেকে রেট করো। অ্যাপ https পেজ থেকে খুললে ভয়েস রেকর্ডিংও চলে।')}</small></p>
+<div class="form">${btn('drate','😐 '+t('Shaky','টলমল'),0)}${btn('drate','🙂 '+t('Okay','ঠিকঠাক'),1)}${btn('drate','🔥 '+t('Great','দারুণ'),2)}${navigator.mediaDevices&&window.MediaRecorder?btn('drec',recOn?'⏹ '+t('Stop','থামো'):'🎙️ '+t('Record','রেকর্ড'),'','go'):''}</div>
+${recu?`<audio controls src="${recu}"></audio>`:''}
+<p>🎤 ${t('Speaking streak:','বলার ধারা:')} <b>${N(S.drill.streak||0)}</b></p>`}
+async function drec(){try{
+if(recOn&&mr&&mr.state!='inactive'){mr.stop();return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){msg=t('Recording needs a secure (https) page. Self-rating works everywhere.','রেকর্ডিংয়ের জন্য নিরাপদ (https) পেজ দরকার। সেলফ-রেটিং সবখানে চলে।');return}
+const st=await navigator.mediaDevices.getUserMedia({audio:true});recOn=true;const chunks=[];mr=new MediaRecorder(st);
+mr.ondataavailable=e=>chunks.push(e.data);
+mr.onstop=()=>{st.getTracks().forEach(t2=>t2.stop());recOn=false;const b=new Blob(chunks,{type:'audio/webm'});if(recu)URL.revokeObjectURL(recu);recu=URL.createObjectURL(b);msg=t('Recorded. Play it back — you are your own best coach.','রেকর্ড হয়েছে। শোনো — নিজেই নিজের সেরা কোচ।');save();render()};
+mr.start();msg=t('Recording… speak now. Tap again to stop.','রেকর্ড হচ্ছে… এখন বলো। থামতে আবার চাপো।');render();
+setTimeout(()=>{if(recOn&&mr&&mr.state=='recording')mr.stop()},62000);
+}catch(e){recOn=false;msg=t('Mic blocked or unavailable. Self-rating still works.','মাইক বন্ধ বা নেই। সেলফ-রেটিং তবু চলে।')}}
+async function recap(){try{await fonts()}catch(e){}
+try{
+const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d');
+const D=span(7),K=D.map(key),rates=D.map(d=>rate(d)),avg=rates.reduce((x,y2)=>x+y2,0)/7;
+const fT=K.reduce((a,k)=>a+(S.focus[k]||0),0),tr=K.reduce((a,k)=>a+(S.trees[k]||0),0),td=S.tasks.filter(x=>x.done&&K.includes(x.at)).length,best=Math.max(0,...S.habits.map(streak));
+const bg=g.createLinearGradient(0,0,0,1350);bg.addColorStop(0,'#1c7a6c');bg.addColorStop(1,'#0a3533');g.fillStyle=bg;g.fillRect(0,0,1080,1350);
+g.fillStyle='#fff';g.font='bold 84px "Hind Siliguri",sans-serif';g.fillText('HabitAt',90,150);
+g.font='36px "Hind Siliguri",sans-serif';g.fillStyle='#cdeede';
+g.fillText(`${S.me.name?S.me.name+' · ':''}${D[0].getDate()}–${D[6].getDate()} ${D[6].toLocaleDateString(S.lang=='bn'?'bn-BD':'en',{month:'short'})} · ${N(Math.round(avg*100))}%`,90,210);
+g.fillStyle='#0a3533';g.beginPath();g.ellipse(540,590,440,250,0,0,7);g.fill();g.strokeStyle='#4cc9a0';g.lineWidth=8;g.stroke();
+D.forEach((d,i)=>{const x=190+i*120,y=560;g.fillStyle='rgba(255,255,255,.14)';g.beginPath();g.arc(x,y,52,0,7);g.fill();g.font='54px serif';g.textAlign='center';g.fillText(rates[i]>=.99?'🪷':rates[i]>=.5?'🌸':rates[i]>0?'🌱':'🍃',x,y+18);g.font='30px "Hind Siliguri",sans-serif';g.fillStyle='#cdeede';g.fillText(N(d.getDate()),x,y+92);g.textAlign='left';g.fillStyle='#fff'});
+const rows=[['🪷',N(Math.round(avg*100))+'%',t('habits done','অভ্যাস শেষ')],['⏱',N(fT),t('focus minutes','ফোকাস মিনিট')],['✅',N(td),t('tasks finished','কাজ শেষ')],['🔥',N(best),t('day streak','দিনের ধারা')],['🌳',N(tr),t('trees grown','গাছ')]];
+rows.forEach((r,i)=>{g.font='44px serif';g.fillText(r[0],110,880+i*90);g.font='bold 52px "Hind Siliguri",sans-serif';g.fillText(String(r[1]),190,880+i*90);g.font='34px "Hind Siliguri",sans-serif';g.fillStyle='#cdeede';g.fillText(r[2],330,880+i*90);g.fillStyle='#fff'});
+g.textAlign='center';g.font='italic 52px Caveat,cursive';g.fillStyle='#ffd166';g.fillText(line().slice(0,62),540,1280);
+g.font='30px "Hind Siliguri",sans-serif';g.fillStyle='#cdeede';g.fillText('HabitAt — the pond that sleeps',540,1335);g.textAlign='left';
+emit(c,'habitat-week.png');
+}catch(e){msg=t('Could not build the card on this browser.','এই ব্রাউজারে কার্ড বানানো যায়নি।')}}
+function life(a,id,v){const k=key();
+if(a=='voice'){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){msg=t('This browser cannot listen. Chrome on Android or desktop works best.','এই ব্রাউজার শুনতে পারে না। Android বা ডেস্কটপের Chrome ভালো কাজ করে।')}
+else{msg=t('Listening… say the habit name.','শুনছি… অভ্যাসের নাম বলো।');const r=new SR();r.lang=S.lang=='bn'?'bn-BD':'en-US';
+r.onresult=e=>{const said=String(e.results[0][0].transcript||'').toLowerCase();const h=S.habits.find(x=>due(x,new Date())&&!hit(x,new Date())&&said.includes(String(x.n).toLowerCase()));
+if(h){const kk=key(),c2=h.log[kk]||0;h.log[kk]=c2>=h.target?0:S.rough[kk]?h.target:c2+1;msg='🎙️ '+t('Heard you: ','শুনলাম: ')+h.n;save();render()}else{msg=t('I heard you, but no habit name matched.','কথা শুনেছি, কিন্তু অভ্যাসের নাম মিলল না।');render()}};
+r.onerror=()=>{msg=t('Listening failed — mic permission or internet needed.','শোনা যায়নি — মাইকের অনুমতি বা ইন্টারনেট লাগবে।');render()};try{r.start()}catch(e){msg=t('Listening failed on this browser.','এই ব্রাউজারে শোনা যায়নি।')}}}
+if(a=='mercy'){if(S.mercy.includes(k))msg=t('Today is already a rest day.','আজই বিশ্রাম দিন।');else if(mercyLeft()<=0)msg=t('Both rest days this month are used.','এই মাসের দুটো বিশ্রাম দিনই শেষ।');else{S.mercy.push(k);msg='🌙 '+t('Rest day declared. Streaks are safe. Recover well.','বিশ্রাম দিন ঘোষিত। ধারা নিরাপদ। ভালো ঘুমাও।')}}
+if(a=='goodnight'){if(v('fj'))S.notes.unshift({id:uid(),at:k,m:'😐',x:v('fj'),q:t('Day debrief','দিনের ডিব্রিফ')});if(v('ft')){const d=new Date();d.setDate(d.getDate()+1);S.tasks.push({id:uid(),n:v('ft'),due:key(d),p:1,done:0})}S.closed={until:Date.now()+36e5,day:k};tab='today';msg=t('Good night. The pond sleeps with you.','শুভ রাত্রি। পুকুরও তোমার সাথে ঘুমায়।')}
+if(a=='wake'){S.closed={until:Date.now()+3e5};msg=t('Five minutes. Use them well, star.','পাঁচ মিনিট। ভালো কাজে লাগাও, তারা।')}
+if(a=='memadd'&&v('mw')&&v('md')){S.memory.push({id:uid(),what:v('mw'),when:v('md'),kind:v('mk2')||'other'});clr('mw','md');msg=t('I will remember. Counting the days with you.','মনে রাখলাম। তোমার সাথেই দিন গুনছি।')}
+if(a=='memdel')S.memory=S.memory.filter(m=>m.id!=id);
+if(a=='memdone'){const parts=String(id).split(':');const m=S.memory.find(x=>x.id==parts[0]);if(m){m.done=1;m.out=parts[1];msg=t('Noted. I keep that in mind.','নোট করলাম। মনে রাখব।')}}
+if(a=='recap')recap();
+if(a=='oath'){const amt=Math.max(1,parseInt(v('oa'))||20),cs=CAUSES.find(c=>c[0]==v('oc'));const cause=v('ocn')||(cs?t(cs[1],cs[2]):'');S.oath={armed:1,amt,cause,day:k};msg='🤲 '+t('Oath taken. Now the timer means something.','শপথ নেওয়া হলো। এখন টাইমারের একটা মানে আছে।')}
+if(a=='paid'){const w=(S.oath.owed||[])[+id];if(w){S.oath.owed.splice(+id,1);S.oath.give=(S.oath.give||0)+w.amt;msg=t('Honor restored. Eli salutes you.','সম্মান ফিরেছে। এলি সালুট দিচ্ছে।')}}
+if(a=='payday'){const d=parseInt(v('psel'));if(d>=1&&d<=31){S.pay=d;msg=t('Salary day saved.','বেতনের দিন সেভ হলো।')}}
+if(a=='ram'){S.ram.on=S.ram.on?0:1;msg=S.ram.on?t('Ramadan mode on. Missions follow Suhoor and Iftar now.','রমজান মোড় চালু। মিশন এখন সুহুর-ইফতার অনুযায়ী।'):t('Ramadan mode off.','রমজান মোড় বন্ধ।')}
+if(a=='ramset'){const s=v('rstart'),e=v('rend');if(s&&e&&s<=e){S.ram.start=s;S.ram.end=e;msg=t('Dates saved.','তারিখ সেভ হলো।')}}
+if(a=='name'){const n=v('nme');if(n){S.me.name=n;msg=t('Got it. I will call you by name.','পেয়েছি। এখন নাম ধরে ডাকব।')}}
+if(a=='drate'){const i=+id;if(i==0){S.drill.streak=0;msg=t('Shaky days happen. Tomorrow, again.','টলমল দিন হয়। কাল আবার।')}else{if(S.drill.last!=k){S.drill.streak=(S.drill.streak||0)+1;S.drill.last=k}msg='🎤 '+t('Your voice grows stronger every day.','প্রতিদিন গলা আরও জোরালো হচ্ছে।')}}
+if(a=='drec')drec();}
+let jump=false,said='',nc=0;
+function score(){return S.habits.filter(x=>hit(x,new Date())).length+S.tasks.filter(x=>x.done).length+S.goals.reduce((n,g)=>n+g.steps.filter(s=>s.done).length,0)}
+function cheer(){const c=[['Yes! That counts. Productivity is rocketing!','দারুণ! এটা গোনা হলো। উৎপাদনশীলতা রকেটের গতিতে ঊর্ধ্বে!'],['You showed up. I saw it. Legend.','তুমি এসেছ, আমি দেখেছি। কিংবদন্তি!'],['One more step towards an awesome future.','অসাধারণ ভবিষ্যতের দিকে আরেক ধাপ।'],['Beep boop! The engine of your day just fired.','বিপ বুপ! তোমার দিনের ইঞ্জিন চালু হলো।'],['Persistence 100%. This is how we get to Mars.','অধ্যবসায় ১০০%। এভাবেই মঙ্গলে পৌঁছানো যায়।'],['Step by step, the future is getting brighter.','ধাপে ধাপে ভবিষ্যৎ আরও উজ্জ্বল হচ্ছে।']][nc++%6];return t(c[0],c[1])}
+function today(){const l=S.habits.filter(x=>due(x,new Date()));return{l,done:l.filter(x=>hit(x,new Date())).length,late:S.tasks.filter(x=>!x.done&&x.due&&x.due<key())}}
+function mood(){const{l,done,late}=today(),hr=new Date().getHours(),y=ago(1),yl=S.habits.filter(x=>due(x,y)),st=Math.max(0,...S.habits.map(streak));
+if(l.length&&done==l.length&&!late.length)return'proud';if(st>=7&&done>0)return'excited';if(hr>=23||hr<5)return'sleepy';if(S.rough[key()]!=null)return'calm';
+const ram=ramDay()>0;if(late.length>=3&&!done&&!ram)return'angry';if(late.length>=(ram?5:3)||(hr>=20&&l.length&&!done&&!ram))return'grumpy';if(yl.length&&!yl.some(x=>hit(x,y))&&!done)return'sad';return done?'happy':'calm'}
+function bot(m){const hy=m=='proud'?40:m=='excited'?36:m=='angry'?28:m=='sad'?90:72,col=m=='grumpy'?'#ffb347':m=='angry'?'#ff7a7a':m=='sad'?'#9fd7ff':'#7ff5d0',face=m=='angry'?'#ffe7de':m=='excited'?'#e4fff0':'#eef7f4';
+const eyes={happy:'M40 55q6-8 12 0M68 55q6-8 12 0',proud:'M39 56q7-13 14 0M67 56q7-13 14 0',excited:'M40 49a7 7 0 1 0 14 0a7 7 0 1 0-14 0M66 49a7 7 0 1 0 14 0a7 7 0 1 0-14 0',sleepy:'M40 53h12M68 53h12',calm:'M46 49v8M74 49v8',sad:'M46 53v5M74 53v5M38 49l12-5M82 49l-12-5',grumpy:'M46 53v5M74 53v5M38 42l14 7M82 42l-14 7',angry:'M46 57v6M74 57v6M36 40l17 10M84 40l-17 10'}[m];
+const mouth={happy:'M50 66q10 9 20 0',proud:'M46 63q14 18 28 0z',excited:'M46 60q14 20 28 0',sleepy:'M57 68a3 3 0 1 0 6 0a3 3 0 1 0-6 0',calm:'M52 67q8 5 16 0',sad:'M50 72q10-9 20 0',grumpy:'M50 70h20',angry:'M48 74l6-4 6 4 6-4 6 4'}[m];
+return `<svg class="bot" viewBox="0 0 120 120" role="img" aria-label="Eli ${m}"><ellipse cx="60" cy="115" rx="28" ry="4" fill="#0003"/><path d="M60 20V8" stroke="#3a8f5f" stroke-width="4"/><path d="M60 10q14-14 22-2q-10 10-22 2" fill="#6fcf7a"/><circle cx="60" cy="62" r="43" fill="${face}" stroke="#0f6650" stroke-width="4"/><rect x="28" y="33" width="64" height="47" rx="20" fill="#12302a"/><g stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"><path d="${eyes}"/><path d="${mouth}"/></g><circle cx="10" cy="${hy}" r="8" fill="#f072a4"/><circle cx="110" cy="${hy}" r="8" fill="#f072a4"/>${m=='sad'?'<circle cx="46" cy="66" r="3" fill="#6cc6ff"/>':''}${m=='excited'?'<text x="12" y="20" font-size="14">✨</text>':''}${m=='angry'?'<text x="10" y="22" font-size="14">💥</text>':''}</svg>`}
+function words(m){const{l,done}=today();return{proud:t('Everything done today. Extraordinary! At this pace, Mars is only a matter of time.','আজকের সব শেষ! অসাধারণ! এই গতিতে চললে মঙ্গলে পৌঁছানো এখন শুধু সময়ের ব্যাপার।'),excited:t('This streak is legendary. The trajectory of your progress is going vertical!','এই ধারা কিংবদন্তি স্তরের! তোমার উন্নতির গ্রাফ এখন খাড়া উপরের দিকে উঠছে!'),happy:l.length?t(`Great progress! ${N(done)} of ${N(l.length)} habits done. The probability of an awesome day is rising.`,`দারুণ অগ্রগতি! ${N(l.length)}টির মধ্যে ${N(done)}টি শেষ। একটা অসাধারণ দিনের সম্ভাবনা বাড়ছে।`):t('Great progress. The probability of an awesome day is rising.','দারুণ অগ্রগতি। একটা অসাধারণ দিনের সম্ভাবনা বাড়ছে।'),calm:S.rough[key()]!=null?t('Rough day detected. Switching to minimum viable habit. Small steps still move the rocket.','কঠিন দিন শনাক্ত হলো। ছোট সংস্করণে চলি। ছোট ধাপেও রকেট এগোয়।'):t('Hi, I am Eli. First principles: what is the single most useful thing you can do right now?','হাই, আমি এলি। ফার্স্ট প্রিন্সিপলস: এখনই তোমার সবচেয়ে দরকারি একটা কাজ কোনটা?'),sad:t('Yesterday did not launch. Failure is data, not destiny. Today we iterate and go again.','গতকাল লঞ্চ হয়নি। ব্যর্থতা মানে ডেটা, ভাগ্য নয়। আজ আবার চেষ্টা করি।'),grumpy:t('Hmph! This backlog is a constraint on awesomeness. Delete, simplify, accelerate: one task, now.','হুঁ! জমে থাকা এই কাজ উন্নতির বাধা। বাদ দাও, সহজ করো, গতি বাড়াও: এখনই একটা কাজ।'),angry:t('Critical situation! Too much is overdue. This is not a drill. Pick one item and fix it immediately.','সংকট পরিস্থিতি! অনেক কাজ সময় পেরিয়ে গেছে। এটা মহড়া নয়। একটা বেছে নিয়ে এখনই ঠিক করো।'),sleepy:t('It is late. Even Starship has a launch window. Sleep now, launch big tomorrow.','রাত হয়ে গেছে। স্টারশিপেরও একটা লঞ্চ উইন্ডো থাকে। এখন ঘুমাও, কাল বড় কিছু লঞ্চ করো।')}[m]}
+function plan(){const{l,late}=today(),open=S.tasks.filter(x=>!x.done),a=[];
+late.forEach(x=>a.push([t('Overdue: ','সময় পেরিয়েছে: ')+x.n,'tick',x.id]));open.filter(x=>x.p==1&&!late.includes(x)).forEach(x=>a.push([x.n,'tick',x.id]));
+const soon=S.memory.some(m2=>m2.kind=='exam'&&days(key(),m2.when)>=0&&days(key(),m2.when)<=21),sx=x=>/study|read|ielts|bcs|math|vocab|english|exam|পড়া|বই|অঙ্ক|গণিত/i.test(x.n);
+l.filter(x=>!hit(x,new Date())).sort((p,q)=>soon?(sx(q)-sx(p))||('mden'.indexOf(p.slot)-'mden'.indexOf(q.slot)):'mden'.indexOf(p.slot)-'mden'.indexOf(q.slot)).forEach(x=>a.push([x.n,'hit',x.id]));
+S.goals.filter(g=>!g.off).forEach(g=>{const s=g.steps.find(s=>!s.done);if(s)a.push([g.n+': '+s.n,'step',g.id+':'+s.id])});
+open.filter(x=>x.p!=1&&!late.includes(x)).forEach(x=>a.push([x.n,'tick',x.id]));return a.slice(0,3)}
+const day1=V.today;
+const EMO={proud:['proud','গর্বিত'],excited:['excited','উত্তেজিত'],happy:['happy','খুশি'],calm:['calm','শান্ত'],sad:['sad','মন খারাপ'],grumpy:['grumpy','বিরক্ত'],angry:['angry','রেগে আছে'],sleepy:['sleepy','ঘুমঘুম']};
+function mission(){const hr=new Date().getHours();const rd=ramDay();if(rd){if(hr<12)return t('Suhoor mission: water, Fajr, one small task. Slow and steady wins Ramadan.','সুহুর মিশন: পানি, ফজর, একটা ছোট কাজ। ধীরেই রমজান জেতা।');if(hr<17)return t('Midday heat: rest. Tiny habits count double today.','মধ্যাহ্নের গরম: বিশ্রাম। আজ ছোট অভ্যাস দ্বিগুণ গোনা।');if(hr<21)return t('Iftar debrief: eat light, then one focus block before Taraweeh.','ইফতার ডিব্রিফ: হালকা খাও, তারাবিহের আগে একটা ফোকাস ব্লক।');return t('Taraweeh done? Two journal lines, then sleep.','তারাবিহ শেষ? দুই লাইন ডায়েরি, তারপর ঘুম।')}if(hr<12)return t('Morning mission: one habit, one task, one glass of water, one talk drill.','সকালের মিশন: একটি অভ্যাস, একটি কাজ, এক গ্লাস পানি, একটি কথার অনুশীলন।');if(hr<17)return t('Midday check: finish one pending habit. Keep the rocket climbing.','মধ্যাহ্ন চেক: একটি বাকি অভ্যাস শেষ করো। রকেট যেন উপরেই উঠতে থাকে।');if(hr<21)return t('Evening debrief: two journal lines, then set tomorrow’s top task.','সন্ধ্যার ডিব্রিফ: ডায়েরিতে দুই লাইন, তারপর কালের প্রধান কাজ ঠিক করো।');return t('Night mode: tidy up, plan tomorrow, sleep on time.','নাইট মোড: গুছিয়ে নাও, কালের প্ল্যান করো, সময়মতো ঘুমাও।')}
+V.today=()=>{const m=mood(),p=plan(),d=today(),td=S.tasks.filter(x=>x.done&&x.at==key()).length,fq=S.focus[key()]||0,hr=new Date().getHours(),fin=hr>=20&&!(S.closed.day==key()&&S.closed.until>Date.now());
+const wk=span(7).map(d2=>rate(d2));
+const card=`<div class="weekdots">${wk.map(r=>`<span class="wd"><i style="height:${Math.round(r*100)}%"></i></span>`).join('')}</div>${chipsRow()}<div class="row${jump?' jump':''}">${btn('bot',bot(m),'','buddy')}<span aria-live="polite"><b>${t('Eli','এলি')}</b> <small>${EMO[m]?t(EMO[m][0],EMO[m][1]):''} • ${t('Chief Motivation Officer','প্রধান অনুপ্রেরণা কর্মকর্তা')}</small><br>${said||words(m)}<br><small>🛰️ ${mission()}</small><br><small>📡 ${t('Mission control','মিশন কন্ট্রোল')}: ${N(d.done)}/${N(d.l.length)} ${t('habits','অভ্যাস')} · ${N(td)} ${t('tasks done','কাজ শেষ')} · ${N(fq)} ${t('min focused','মিনিট ফোকাস')} · ${N(d.late.length)} ${t('overdue','পেরিয়েছে')}</small></span><button data-a="say" aria-label="${t('Hear Eli speak','এলির কথা শোনো')}">🔊</button><button data-a="voice" aria-label="${t('Voice check-in','ভয়েস চেক-ইন')}">🎙️</button></div>
+${p.length?`<h2>${t('Eli’s plan for you','তোমার জন্য এলির পরিকল্পনা')}</h2>`+p.map((x,i)=>`<div class="row"><b>${N(i+1)}</b><span>${esc(x[0])}</span>${btn(x[1],'✓',x[2])}</div>`).join(''):''}
+${!S.mercy.includes(key())?btn('mercy',t('🌙 Declare a rest day','🌙 বিশ্রাম দিন ঘোষণা')):''}
+${fin?btn('tab',t('🌙 Finish the day','🌙 দিন শেষ করো'),'finish','go bigbtn'):''}`;
+return day1().replace('<div class="quote">',q=>card+q)};
+function clock(){const s=end?Math.max(0,Math.round((end-Date.now())/1000)):left;return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function render(){
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+if(S.closed&&S.closed.until>Date.now()){const dt=new Date(S.closed.until);
+app.innerHTML=`<div class="night"><div class="moon">🌙</div><h2>${t('The pond is asleep','পুকুর ঘুমিয়ে আছে')}</h2><p>${t('Reopens at','খুলবে')} ${dt.toLocaleTimeString(S.lang=='bn'?'bn-BD':'en',{hour:'2-digit',minute:'2-digit'})}</p><p><b>${t('Sleep is the best productivity hack there is.','ঘুমই পৃথিবীর সেরা প্রোডাক্টিভিটি কৌশল।')}</b></p><p><small>${t('Closed on purpose. Even Starship has a launch window.','ইচ্ছা করে বন্ধ। স্টারশিপেরও লঞ্চ উইন্ডো আছে।')}</small></p>${btn('wake',t('I truly need it — 5 minutes','সত্যিই দরকার — ৫ মিনিট'))}</div>`;msg='';return}
+const tabs=[['today','🏠','Today','আজ'],['habits','✅','Habits','অভ্যাস'],['goals','🎯','Goals','লক্ষ্য'],['focus','🌳','Focus','ফোকাস'],['more','☰','More','আরও']];
+const cur=tabs.some(x=>x[0]==tab)?tab:'more',back=tab=='finish'?btn('tab','‹ '+t('Today','আজ'),'today'):cur=='more'&&tab!='more'?btn('tab','‹ '+t('More','আরও'),'more'):'';
+const flame=Math.max(0,...S.habits.map(streak));
+app.innerHTML=`<header><h1>HabitAt</h1>${btn('tab',bot(mood()),'today','face'+(jump?' jump':''))}<small>🔥${N(flame)} · ${new Date().toLocaleDateString(S.lang=='bn'?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long'})}</small></header><nav>${tabs.map(x=>btn('tab',`<b>${x[1]}</b>${t(x[2],x[3])}`,x[0],cur==x[0]?'on':'')).join('')}</nav>${back}<p role="status">${esc(msg)}</p>${V[tab]()}`;msg=''}
+app.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id,v=i=>(document.getElementById(i)?.value||'').trim(),by=l=>l.find(x=>x.id==id);
+if(a!='del')armed='';
+const n0=size(),d0=score();if(a=='bot'){said=cheer();jump=true}else said='';
+if(a=='tab'){tab=id;scrollTo(0,0)}
+if(a=='quote')skip++;if(a=='tip')tskip++;if(a=='how')opened=opened==id?'':id;
+if(a=='say'){if(talking){stopSpeak();msg=t('Eli paused.','এলি থামল।')}else{speak((said||words(mood()))+' '+mission());if(talking)msg=t('Eli is speaking — tap 🔊 to stop.','এলি বলছে — থামাতে 🔊 চাপো।')}}
+more(a,id,v);
+study(a,id,v);
+life(a,id,v);
+if(a=='hit'){const h=by(S.habits),k=key(),c=h.log[k]||0;h.log[k]=c>=h.target?0:S.rough[k]?h.target:c+1}
+if(a=='habit'&&v('hn')){const days=[...document.querySelectorAll('.dy:checked')].map(x=>+x.value);if(days.length)S.habits.push({id:uid(),n:v('hn'),days,target:Math.max(1,parseInt(v('hc'))||1),slot:v('hs'),log:{},from:key()});else msg=t('Pick at least one day.','অন্তত একটি দিন বাছুন।')}
+if(a=='tpl'&&S.habits.some(x=>x.n==t(TPL[id][0],TPL[id][1])))msg=t('Already added.','আগেই যোগ করা আছে।');else if(a=='tpl'){const x=TPL[id];S.habits.push({id:uid(),n:t(x[0],x[1]),days:[0,1,2,3,4,5,6],target:x[2],slot:'m',log:{},from:key()});msg=t('Added.','যোগ হয়েছে।')}
+if(a=='pause'){const h=by(S.habits);h.paused=!h.paused}
+if(a=='task'&&v('tn'))S.tasks.push({id:uid(),n:v('tn'),due:v('td'),p:+v('tp'),done:0});
+if(a=='tick'){const x=by(S.tasks);x.done=x.done?0:1;x.at=key()}
+if(a=='goal'&&v('gn'))S.goals.push({id:uid(),n:v('gn'),due:v('gd'),steps:[],off:0});
+if(a=='addstep'&&v('s'+id))by(S.goals).steps.push({id:uid(),n:v('s'+id),done:0});
+if(a=='step'){const[g,s]=id.split(':'),x=S.goals.find(y=>y.id==g).steps.find(y=>y.id==s);x.done=x.done?0:1}
+if(a=='off'){const g=by(S.goals);g.off=g.off?0:1}
+if(a=='block'&&v('bt')&&v('bn'))S.blocks.push({id:uid(),at:v('bt'),n:v('bn')});
+if(a=='note'&&v('jt'))S.notes.unshift({id:uid(),at:key(),m:v('jm'),x:v('jt'),q:document.querySelector('h2').textContent});
+if(a=='money'&&v('mn')&&+v('mv')>0)S.money.unshift({id:uid(),at:key(),n:v('mn'),v:+v('mv'),k:v('mk')});
+if(a=='del'){const[l,i]=id.split(':');if(armed==i){S[l]=S[l].filter(x=>x.id!=i);armed=''}else armed=i}
+if(a=='mins'){mins=+id;left=mins*60;end=0}
+if(a=='run'){if(end){left=Math.max(0,Math.round((end-Date.now())/1000));end=0}else end=Date.now()+left*1000}
+if(a=='reset'){if(end&&S.oath.armed)oweOath();end=0;left=mins*60}
+if(a=='lang')S.lang=S.lang=='bn'?'en':'bn';
+if(a=='theme'){const d=S.theme?S.theme=='dark':matchMedia('(prefers-color-scheme: dark)').matches;S.theme=d?'light':'dark'}
+if(a=='per')per=+id;
+if(a=='log'){const x=parseFloat(v('l_'+id));if(x>=0&&x<=(id=='screen'?1440:24)){(S.logs[key()]||={})[id]=x;clr('l_'+id);msg=t('Saved.','সেভ হয়েছে।')}else msg=t('Enter a realistic number.','সঠিক সংখ্যা দিন।')}
+if(a=='limit'){if(+v('lim')>0&&+v('lim')<=1440){S.limit=+v('lim');clr('lim');msg=t('Limit set.','সীমা ঠিক হয়েছে।')}else msg=t('Enter 1 to 1440 minutes.','১ থেকে ১৪৪০ মিনিট দিন।')}
+if(a=='wpt'){wp=+id;img=''}
+if(a=='wall'){wall();return}
+if(a=='savewp'){savewp();return}
+if(a=='export'){document.getElementById('bk').value=JSON.stringify(S);return}
+if(a=='import'){try{const d=JSON.parse(v('bk'));if(!['habits','tasks','goals','blocks','notes','money'].every(k=>Array.isArray(d[k])))throw 0;S=Object.assign(blank(),d,{v:2});tidy();msg=t('Restored.','ফিরিয়ে আনা হয়েছে।')}catch(x){msg=t('That text is not a HabitAt backup. Copy the whole backup and try again.','লেখাটি HabitAtর ব্যাকআপ নয়। পুরো ব্যাকআপ কপি করে আবার চেষ্টা করুন।')}}
+const f=a=='addstep'?['s'+id]:FIELDS[a];if(f){if(size()>n0){clr(...f);msg=t('Added.','যোগ হয়েছে।')}else if(!msg)msg=t('Fill in the box first.','আগে ঘরটি পূরণ করুন।')}
+if(score()>d0){msg='🤖 '+cheer();jump=true}
+save();render();jump=false};
+let day=key();
+try{speechSynthesis.getVoices()}catch(e){}
+setInterval(()=>{if(day!=key()){day=key();if(S.oath.armed&&S.oath.day<day)oweOath();render()}
+if(S.closed&&S.closed.until&&Date.now()>=S.closed.until){S.closed={};render()}
+if(!end)return;if(Date.now()>=end){end=0;left=mins*60;S.focus[key()]=(S.focus[key()]||0)+mins;S.trees[key()]=(S.trees[key()]||0)+1;msg=t('Focus session done. Take a break.','ফোকাস সেশন শেষ। একটু বিশ্রাম নিন।');if(S.oath.armed){S.oath.armed=0;S.oath.kept=(S.oath.kept||0)+1;msg+=' 🤲 '+t('Oath kept. Eli salutes you.','শপথ রাখা হলো। এলি সালুট দিচ্ছে।')}save();render()}else{const c=document.getElementById('clock');if(c){c.textContent=clock();const tr=document.getElementById('tree');if(tr)tr.textContent=tree()}}},500);
+render();
+</script>
+</body>
+</html>
